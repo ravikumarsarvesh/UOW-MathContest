@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Waterloo Math Contest Prep</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+
+    <!-- ════════ HOME SCREEN ════════ -->
+    <div id="homeScreen" class="screen active">
+      <h1>🏆 Waterloo Math Contest Prep</h1>
+      <p class="subtitle">Pascal · Cayley · Fermat</p>
+
+      <!-- Top nav tabs -->
+      <div class="home-tabs">
+        <button class="home-tab active" onclick="switchHomeTab('practice')" id="htPractice">Practice</button>
+        <button class="home-tab" onclick="switchHomeTab('pastpapers')" id="htPastPapers">📄 Past Papers</button>
+        <button class="home-tab" onclick="switchHomeTab('history')" id="htHistory">📊 History</button>
+      </div>
+
+      <!-- ── PRACTICE TAB ── -->
+      <div id="practiceTab" class="home-tab-content active">
+        <div class="home-sections">
+          <div class="section-card">
+            <h2>📝 Practice by Contest</h2>
+            <p>Focus on one contest at a time</p>
+            <div class="btn-group">
+              <button onclick="startByContest('Pascal')" class="btn btn-pascal">Pascal (Gr. 9)</button>
+              <button onclick="startByContest('Cayley')" class="btn btn-cayley">Cayley (Gr. 10)</button>
+              <button onclick="startByContest('Fermat')" class="btn btn-fermat">Fermat (Gr. 11)</button>
+            </div>
+          </div>
+          <div class="section-card">
+            <h2>🎯 Practice by Difficulty</h2>
+            <p>Choose your challenge level</p>
+            <div class="btn-group">
+              <button onclick="startByDifficulty('easy')" class="btn btn-easy">Easy (Q1–Q10)</button>
+              <button onclick="startByDifficulty('medium')" class="btn btn-medium">Medium (Q11–Q20)</button>
+              <button onclick="startByDifficulty('hard')" class="btn btn-hard">Hard (Q21–Q25)</button>
+            </div>
+          </div>
+          <div class="section-card">
+            <h2>🔀 Mixed Random</h2>
+            <p>Random questions from all contests and years</p>
+            <div class="select-row">
+              <label>How many questions?</label>
+              <select id="randomCount" aria-label="Number of questions">
+                <option value="10">10</option>
+                <option value="15">15</option>
+                <option value="25" selected>25</option>
+              </select>
+              <button onclick="startMixedRandom()" class="btn btn-primary">Start</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── PAST PAPERS TAB ── -->
+      <div id="pastpapersTab" class="home-tab-content">
+        <div class="home-sections">
+          <!-- Pascal papers -->
+          <div class="section-card">
+            <h2 class="contest-heading pascal-heading">📘 Pascal (Grade 9)</h2>
+            <p>Full mock tests matching the real contest format</p>
+            <div id="pascalPapers" class="paper-grid"></div>
+          </div>
+          <!-- Cayley papers -->
+          <div class="section-card">
+            <h2 class="contest-heading cayley-heading">📗 Cayley (Grade 10)</h2>
+            <p>Full mock tests matching the real contest format</p>
+            <div id="cayleyPapers" class="paper-grid"></div>
+          </div>
+          <!-- Fermat papers -->
+          <div class="section-card">
+            <h2 class="contest-heading fermat-heading">📙 Fermat (Grade 11)</h2>
+            <p>Full mock tests matching the real contest format</p>
+            <div id="fermatPapers" class="paper-grid"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── HISTORY TAB ── -->
+      <div id="historyTab" class="home-tab-content">
+        <div class="section-card">
+          <div class="history-header-row">
+            <h2>📊 Test History</h2>
+            <button onclick="clearHistory()" class="btn btn-small btn-danger">Clear All</button>
+          </div>
+          <div id="historyList"></div>
+          <p id="historyEmpty" class="empty-msg">No tests completed yet. Take a test to see your results here.</p>
+        </div>
+      </div>
+
+      <!-- ── Resume banner ── -->
+      <div id="resumeBanner" class="resume-banner hidden">
+        <span id="resumeText">You have a paused test</span>
+        <div class="resume-actions">
+          <button onclick="resumeTest()" class="btn btn-primary btn-small">Resume</button>
+          <button onclick="discardSaved()" class="btn btn-small">Discard</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ════════ TEST SCREEN ════════ -->
+    <div id="testScreen" class="screen">
+      <div class="test-header">
+        <button onclick="pauseAndExit()" class="btn btn-small">⏸ Pause & Exit</button>
+        <h2 id="testTitle"></h2>
+        <div class="test-progress">
+          <span id="testProgress">1 / 25</span>
+          <span id="testTimer" class="timer"></span>
+        </div>
+      </div>
+
+      <div class="question-card" id="questionCard">
+        <div class="q-meta">
+          <span class="q-number" id="qNumber">Q1</span>
+          <span class="q-difficulty" id="qDifficulty">EASY</span>
+          <span class="q-source" id="qSource">Pascal 2025 Q1</span>
+        </div>
+        <div class="q-text" id="qText"></div>
+        <div class="q-choices" id="qChoices"></div>
+      </div>
+
+      <div class="test-nav">
+        <button onclick="prevQuestion()" class="btn btn-small" id="testPrevBtn">← Previous</button>
+        <div class="q-dots" id="qDots"></div>
+        <button onclick="nextQuestion()" class="btn btn-small" id="testNextBtn">Next →</button>
+      </div>
+
+      <button onclick="submitTest()" class="btn btn-submit" id="submitBtn">Submit Test</button>
+    </div>
+
+    <!-- ════════ RESULTS SCREEN ════════ -->
+    <div id="resultsScreen" class="screen">
+      <div class="results-header">
+        <h2>📊 Test Results</h2>
+        <div class="score-summary" id="scoreSummary"></div>
+      </div>
+
+      <div class="results-tabs">
+        <button class="tab active" onclick="showResultsTab('overview')" id="tabOverview">Overview</button>
+        <button class="tab" onclick="showResultsTab('solutions')" id="tabSolutions">Detailed Solutions</button>
+      </div>
+
+      <div id="overviewPanel" class="results-panel"></div>
+      <div id="solutionsPanel" class="results-panel hidden"></div>
+
+      <!-- Email prompt -->
+      <div class="email-section" id="emailSection">
+        <h3>📧 Email Results</h3>
+        <p>Send a copy of your results and solutions to your email</p>
+        <div class="select-row">
+          <input type="email" id="emailInput" placeholder="your@email.com" aria-label="Email address" />
+          <button onclick="emailResults()" class="btn btn-primary btn-small">Send</button>
+        </div>
+        <p class="email-status" id="emailStatus"></p>
+      </div>
+
+      <div class="results-actions">
+        <button onclick="retryWrong()" class="btn btn-primary">Retry Wrong Answers</button>
+        <button onclick="goHome()" class="btn">Back to Home</button>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

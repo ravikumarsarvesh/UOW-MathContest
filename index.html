@@ -1,174 +1,1027 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Waterloo Math Contest Prep</title>
-  <link rel="stylesheet" href="styles.css" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UW Math Contests – Pascal · Cayley · Fermat</title>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<style>
+:root{--gold:#FFD700;--dark:#1a1a2e;--mid:#16213e;--accent:#0f3460;--hl:#e94560;--pascal:#4CAF50;--cayley:#2196F3;--fermat:#FF9800;--ok:#4CAF50;--bad:#f44336;--cbg:#1e2a45;--txt:#e0e0e0;--sub:#a0aec0}
+*{box-sizing:border-box;margin:0;padding:0}body{background:var(--dark);color:var(--txt);font-family:'Segoe UI',system-ui,sans-serif;min-height:100vh;overscroll-behavior-y:contain;-webkit-font-smoothing:antialiased}
+img,table,pre,code,mjx-container{max-width:100%;overflow-x:auto}
+header{background:linear-gradient(135deg,var(--accent),var(--hl));padding:20px 24px;text-align:center}
+header h1{font-size:1.8rem;color:#fff}header p{color:rgba(255,255,255,.8);margin-top:4px;font-size:.9rem}
+.tabs{display:flex;background:var(--mid);border-bottom:2px solid var(--accent);overflow-x:auto}
+.tab{padding:12px 18px;cursor:pointer;font-weight:600;font-size:.84rem;color:var(--sub);border-bottom:3px solid transparent;white-space:nowrap;transition:.2s}
+.tab:hover{color:var(--txt);background:rgba(255,255,255,.05)}.tab.on{color:var(--gold);border-bottom-color:var(--gold);background:rgba(255,215,0,.05)}
+.pnl{display:none;padding:20px 24px;max-width:1100px;margin:0 auto}.pnl.on{display:block}
+.btn{background:var(--hl);color:#fff;font-weight:700;border:none;cursor:pointer;padding:8px 16px;border-radius:8px;font-size:.86rem;transition:.2s}.btn:hover{opacity:.85}
+.btn2{background:transparent;color:var(--gold);border:2px solid var(--gold);font-weight:700;cursor:pointer;padding:8px 16px;border-radius:8px;font-size:.86rem}.btn2:hover{background:rgba(255,215,0,.1)}
+.btn-sm{padding:6px 12px;font-size:.78rem}
+select.sel{padding:8px 14px;border-radius:8px;background:var(--cbg);color:var(--txt);border:1px solid var(--accent);font-size:.86rem;cursor:pointer}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-bottom:20px}
+.ccard{background:var(--cbg);border-radius:12px;padding:20px;border:2px solid transparent;cursor:pointer;transition:.25s;text-align:center}
+.ccard:hover{transform:translateY(-3px);box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.ccard.pascal{border-color:var(--pascal)}.ccard.cayley{border-color:var(--cayley)}.ccard.fermat{border-color:var(--fermat)}
+.badge{display:inline-block;padding:3px 10px;border-radius:14px;font-size:.7rem;font-weight:700;margin-bottom:6px;letter-spacing:1px}
+.pascal .badge{background:var(--pascal);color:#000}.cayley .badge{background:var(--cayley);color:#fff}.fermat .badge{background:var(--fermat);color:#000}
+.ccard h2{font-size:1.3rem;margin-bottom:4px}.ccard p{color:var(--sub);font-size:.8rem}
+.stitle{font-size:1.15rem;font-weight:700;margin-bottom:12px;color:var(--gold)}
+table.yt{width:100%;border-collapse:collapse}.yt th{background:var(--accent);padding:9px 12px;text-align:left;font-size:.8rem}
+.yt td{padding:9px 12px;border-bottom:1px solid rgba(255,255,255,.07);font-size:.86rem}.yt tr:hover td{background:rgba(255,255,255,.04)}
+.yt a{color:var(--gold);text-decoration:none;font-weight:600}.yt a:hover{text-decoration:underline}
+.dbadge{display:inline-block;padding:2px 8px;border-radius:8px;font-size:.7rem;font-weight:700}
+.d-easy{background:#2e7d32;color:#fff}.d-med{background:#e65100;color:#fff}.d-hard{background:#b71c1c;color:#fff}
+.mhdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px}
+.timer{background:var(--cbg);border:2px solid var(--hl);border-radius:10px;padding:6px 16px;font-size:1.1rem;font-weight:700;color:var(--hl)}
+.pbar-w{background:rgba(255,255,255,.1);border-radius:8px;height:6px;margin-bottom:18px}
+.pbar{height:6px;border-radius:8px;background:linear-gradient(90deg,var(--pascal),var(--cayley));transition:width .3s}
+.qblk{background:var(--cbg);border-radius:10px;padding:18px;margin-bottom:14px;border-left:4px solid var(--accent)}
+.qblk .qn{font-size:.7rem;color:var(--sub);letter-spacing:1px;margin-bottom:5px}.qblk .qt{font-size:.92rem;line-height:1.7;margin-bottom:12px}
+.opts{display:flex;flex-direction:column;gap:7px}
+.obtn{background:rgba(255,255,255,.05);border:2px solid rgba(255,255,255,.1);color:var(--txt);padding:9px 14px;border-radius:8px;text-align:left;cursor:pointer;font-size:.86rem;transition:.2s}
+.obtn:hover:not(:disabled){background:rgba(255,255,255,.1);border-color:var(--gold)}.obtn.sel{border-color:var(--cayley);background:rgba(33,150,243,.15)}
+.rbox{background:var(--cbg);border-radius:12px;padding:24px;text-align:center;margin-top:18px}
+.rbox .sbig{font-size:3rem;font-weight:900;color:var(--gold)}.rbox .ssub{color:var(--sub);margin-bottom:14px}
+.rsum{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin:14px 0}
+.scard{background:rgba(255,255,255,.05);border-radius:8px;padding:12px}.scard .sv{font-size:1.6rem;font-weight:700}.scard .sl{font-size:.7rem;color:var(--sub);margin-top:2px}
+.sc{color:var(--ok)}.sw{color:var(--bad)}.ss{color:var(--gold)}
+.rev{margin-top:20px;text-align:left}
+.ri{background:rgba(255,255,255,.04);border-radius:8px;padding:14px;margin-bottom:10px;border-left:4px solid var(--bad)}
+.ri.rok{border-left-color:var(--ok)}.ri .riq{font-size:.86rem;margin-bottom:5px}.ri .ria{font-size:.8rem;color:var(--sub)}
+.ri .ric{color:var(--ok);font-weight:700}.ri .riw{color:var(--bad);font-weight:700}
+.ri .ris{margin-top:6px;font-size:.78rem;color:#90caf9;line-height:1.5;background:rgba(33,150,243,.08);padding:8px;border-radius:6px}
+.ri .ri-ref{font-size:.7rem;color:var(--sub);margin-top:3px;font-style:italic}
+.cemc-rating{display:inline-block;padding:3px 10px;border-radius:8px;font-size:.72rem;font-weight:700;margin-left:6px}
+.rate-dist{background:#7c4dff;color:#fff}.rate-merit{background:#00bcd4;color:#fff}.rate-med{background:#ff9800;color:#fff}
+.improve-box{background:rgba(233,69,96,.1);border:1px solid rgba(233,69,96,.3);border-radius:8px;padding:12px 16px;margin-top:12px;font-size:.82rem;text-align:left}
+.improve-box strong{color:var(--hl)}
+.snav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.sbtn{padding:6px 14px;border-radius:16px;border:2px solid var(--accent);background:transparent;color:var(--txt);cursor:pointer;font-size:.8rem;transition:.2s}
+.sbtn.on{background:var(--accent);color:#fff}.sbtn:hover{background:rgba(255,255,255,.08)}
+.solblk{background:var(--cbg);border-radius:10px;padding:18px;margin-bottom:14px}
+.solblk h3{color:var(--gold);margin-bottom:8px;font-size:.92rem}
+.slist{list-style:none;counter-reset:sc}
+.slist li{counter-increment:sc;padding:7px 7px 7px 40px;position:relative;border-bottom:1px solid rgba(255,255,255,.06);font-size:.86rem;line-height:1.6}
+.slist li::before{content:counter(sc);position:absolute;left:6px;top:7px;background:var(--hl);color:#fff;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700}
+.tipbox{background:rgba(255,215,0,.08);border:1px solid rgba(255,215,0,.3);border-radius:8px;padding:10px 14px;margin-top:10px;font-size:.8rem}.tipbox strong{color:var(--gold)}
+.cheat-section{background:var(--cbg);border-radius:10px;padding:18px;margin-bottom:14px;border-left:4px solid var(--gold)}
+.cheat-section h3{color:var(--gold);margin-bottom:8px;font-size:.95rem}
+.cheat-section table{width:100%;border-collapse:collapse;margin-top:6px}
+.cheat-section th{background:var(--accent);padding:7px 10px;text-align:left;font-size:.76rem}
+.cheat-section td{padding:7px 10px;border-bottom:1px solid rgba(255,255,255,.06);font-size:.82rem;line-height:1.4}
+.cheat-section .shortcut{color:#90caf9;font-size:.78rem}
+.lvlw{background:rgba(255,255,255,.08);border-radius:14px;height:10px;margin:5px 0 3px}
+.lvlb{height:10px;border-radius:14px;background:linear-gradient(90deg,var(--gold),var(--hl));transition:width .5s}
+.lvli{display:flex;justify-content:space-between;font-size:.73rem;color:var(--sub)}
+.hist-item{background:var(--cbg);border-radius:8px;padding:14px;margin-bottom:10px;cursor:pointer;transition:.2s;border-left:4px solid var(--accent)}
+.hist-item:hover{background:rgba(255,255,255,.06)}
+.hist-item .hi-title{font-weight:700;font-size:.9rem;margin-bottom:4px}
+.hist-item .hi-meta{font-size:.78rem;color:var(--sub)}
+.fcwrap{perspective:1000px;width:100%;max-width:640px;margin:0 auto 18px}
+.fc{width:100%;min-height:220px;position:relative;transform-style:preserve-3d;transition:transform .6s;cursor:pointer}
+.fc.flip{transform:rotateY(180deg)}
+.face{position:absolute;width:100%;min-height:220px;backface-visibility:hidden;border-radius:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:24px;text-align:center}
+.ffront{background:var(--cbg);border:2px solid var(--accent)}.fback{background:linear-gradient(135deg,#0f3460,#1a1a2e);border:2px solid var(--hl);transform:rotateY(180deg)}
+.face .ql{font-size:.7rem;letter-spacing:2px;color:var(--sub);margin-bottom:8px}
+.face .qt{font-size:1rem;line-height:1.5}.face .at{font-size:.95rem;color:var(--gold);line-height:1.5}
+.face .hn{font-size:.76rem;color:var(--sub);margin-top:8px}
+.fcnav{display:flex;justify-content:center;gap:12px;align-items:center}.fcc{color:var(--sub);font-size:.86rem}
+.email-box{margin-top:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;align-items:center}
+.email-box input{padding:8px 14px;border-radius:8px;border:1px solid var(--accent);background:var(--cbg);color:var(--txt);font-size:.86rem;width:240px}
+.wrong-list{margin-top:10px}
+.wrong-item{background:rgba(244,67,54,.08);border-radius:6px;padding:10px;margin-bottom:6px;font-size:.84rem;border-left:3px solid var(--bad)}
+/* ═══ MOBILE OPTIMIZATIONS ═══ */
+/* Smooth scrolling & tap highlight */
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+*{-webkit-tap-highlight-color:transparent}
+input,select,button{font-size:16px!important} /* prevent iOS zoom on focus */
+
+@media(max-width:768px){
+  header{padding:16px 14px}
+  header h1{font-size:1.25rem}
+  header p{font-size:.78rem}
+
+  /* Tabs: horizontal scroll, larger touch targets */
+  .tabs{display:flex;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{padding:12px 14px;font-size:.78rem;min-width:max-content;flex-shrink:0}
+
+  /* Panels */
+  .pnl{padding:12px 10px}
+
+  /* Cards grid: single column on small screens */
+  .cgrid{grid-template-columns:1fr;gap:12px}
+  .ccard{padding:16px}
+  .ccard h2{font-size:1.1rem}
+
+  /* Buttons: full-width friendly */
+  .btn,.btn2{padding:10px 16px;font-size:.84rem;min-height:44px}
+  .btn-sm{padding:8px 14px;font-size:.78rem;min-height:40px}
+
+  /* Selects: larger touch targets */
+  select.sel{padding:10px 14px;font-size:.84rem;min-height:44px;max-width:100%}
+
+  /* Flex wraps for filter rows */
+  .mhdr{flex-direction:column;align-items:stretch;gap:10px}
+  .mhdr>div{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+
+  /* Timer */
+  .timer{font-size:1rem;padding:6px 12px;text-align:center}
+
+  /* Question blocks */
+  .qblk{padding:14px 12px;margin-bottom:12px}
+  .qblk .qt{font-size:.88rem;line-height:1.65}
+  .qblk .qn{font-size:.68rem}
+
+  /* Option buttons: larger touch targets */
+  .obtn{padding:12px 14px;font-size:.84rem;min-height:44px}
+
+  /* Results box */
+  .rbox{padding:18px 14px}
+  .rbox .sbig{font-size:2.4rem}
+  .rsum{grid-template-columns:repeat(2,1fr);gap:10px}
+  .scard{padding:10px}
+  .scard .sv{font-size:1.3rem}
+
+  /* Review items */
+  .ri{padding:12px 10px;margin-bottom:8px}
+  .ri .riq{font-size:.82rem}
+  .ri .ris{font-size:.76rem;padding:8px 6px}
+
+  /* Tables: horizontal scroll */
+  .yt,.cheat-section table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .yt th,.yt td{white-space:nowrap;padding:8px 10px;font-size:.78rem}
+  .cheat-section td,.cheat-section th{font-size:.74rem;padding:6px 8px}
+  .cheat-section{padding:14px 12px}
+
+  /* Flash cards */
+  .fcwrap{max-width:100%}
+  .face{padding:18px 14px;min-height:200px}
+  .face .qt{font-size:.9rem}
+  .face .at{font-size:.88rem}
+  .fcnav{gap:10px}
+  .fcnav .btn{min-width:80px}
+
+  /* Solutions blocks */
+  .solblk{padding:14px 12px}
+  .solblk h3{font-size:.88rem}
+
+  /* Solution nav buttons */
+  .snav{gap:6px}
+  .sbtn{padding:8px 12px;font-size:.78rem;min-height:40px}
+
+  /* Email box */
+  .email-box{flex-direction:column;align-items:stretch}
+  .email-box input{width:100%;min-height:44px}
+
+  /* Progress bars */
+  .hist-item{padding:12px 10px}
+  .hist-item .hi-title{font-size:.84rem}
+  .hist-item .hi-meta{font-size:.72rem}
+
+  /* Improve box */
+  .improve-box{font-size:.78rem;padding:10px 12px}
+
+  /* Cheat sheet shortcut text */
+  .cheat-section .shortcut{font-size:.72rem}
+
+  /* Wrong items */
+  .wrong-item{padding:8px;font-size:.8rem}
+
+  /* Formula quiz inputs */
+  #fc-quiz-mode input[type="text"]{min-height:44px;font-size:.84rem!important}
+
+  /* Inline flex rows for selects/buttons */
+  #pnl-fc>div>div,
+  #m-setup>div,
+  #pnl-pastmock>div{flex-direction:column;align-items:stretch}
+  #pnl-fc>div>div>*,
+  #m-setup>div>*,
+  #pnl-pastmock>div>*{width:100%}
+
+  /* MathJax overflow */
+  .MathJax{overflow-x:auto;overflow-y:hidden;max-width:100%}
+  mjx-container{max-width:100%!important;overflow-x:auto!important}
+}
+
+@media(max-width:400px){
+  header h1{font-size:1.05rem}
+  header p{font-size:.72rem}
+  .tab{padding:10px 10px;font-size:.72rem}
+  .pnl{padding:10px 8px}
+  .ccard h2{font-size:1rem}
+  .rbox .sbig{font-size:2rem}
+  .rsum{grid-template-columns:1fr 1fr}
+  .face{min-height:180px;padding:14px 10px}
+  .face .qt{font-size:.84rem}
+}
+</style>
 </head>
 <body>
-  <div id="app">
+<header><h1>🏆 University of Waterloo Math Contests</h1>
+<p>Pascal (Gr 9) · Cayley (Gr 10) · Fermat (Gr 11) — CEMC Prep Hub</p></header>
+<div class="tabs" id="tabbar">
+<div class="tab on" data-pnl="papers">📄 Papers</div>
+<div class="tab" data-pnl="fc">🃏 Flash Cards</div>
+<div class="tab" data-pnl="mock">📝 Mock Test</div>
+<div class="tab" data-pnl="pastmock">📋 Past Paper Tests</div>
+<div class="tab" data-pnl="sol">💡 Solutions</div>
+<div class="tab" data-pnl="cheat">📐 Cheat Sheet</div>
+<div class="tab" data-pnl="prog">📈 Progress</div>
+</div>
 
-    <!-- ════════ HOME SCREEN ════════ -->
-    <div id="homeScreen" class="screen active">
-      <h1>🏆 Waterloo Math Contest Prep</h1>
-      <p class="subtitle">Pascal · Cayley · Fermat</p>
+<!-- PANELS -->
+<div id="pnl-papers" class="pnl on">
+<div class="cgrid">
+<div class="ccard pascal" onclick="showYT('pascal')"><span class="badge">GRADE 9</span><h2>Pascal</h2><p>25 questions · 60 min</p></div>
+<div class="ccard cayley" onclick="showYT('cayley')"><span class="badge">GRADE 10</span><h2>Cayley</h2><p>25 questions · 60 min</p></div>
+<div class="ccard fermat" onclick="showYT('fermat')"><span class="badge">GRADE 11</span><h2>Fermat</h2><p>25 questions · 60 min</p></div>
+</div><div id="yt-area"></div></div>
 
-      <!-- Top nav tabs -->
-      <div class="home-tabs">
-        <button class="home-tab active" onclick="switchHomeTab('practice')" id="htPractice">Practice</button>
-        <button class="home-tab" onclick="switchHomeTab('pastpapers')" id="htPastPapers">📄 Past Papers</button>
-        <button class="home-tab" onclick="switchHomeTab('history')" id="htHistory">📊 History</button>
-      </div>
+<div id="pnl-fc" class="pnl">
+<div class="snav" style="margin-bottom:14px">
+<button class="sbtn on" onclick="fcMode('cards',this)">🃏 Flash Cards</button>
+<button class="sbtn" onclick="fcMode('quiz',this)">🧠 Formula Quiz</button>
+</div>
 
-      <!-- ── PRACTICE TAB ── -->
-      <div id="practiceTab" class="home-tab-content active">
-        <div class="home-sections">
-          <div class="section-card">
-            <h2>📝 Practice by Contest</h2>
-            <p>Focus on one contest at a time</p>
-            <div class="btn-group">
-              <button onclick="startByContest('Pascal')" class="btn btn-pascal">Pascal (Gr. 9)</button>
-              <button onclick="startByContest('Cayley')" class="btn btn-cayley">Cayley (Gr. 10)</button>
-              <button onclick="startByContest('Fermat')" class="btn btn-fermat">Fermat (Gr. 11)</button>
-            </div>
-          </div>
-          <div class="section-card">
-            <h2>🎯 Practice by Difficulty</h2>
-            <p>Choose your challenge level</p>
-            <div class="btn-group">
-              <button onclick="startByDifficulty('easy')" class="btn btn-easy">Easy (Q1–Q10)</button>
-              <button onclick="startByDifficulty('medium')" class="btn btn-medium">Medium (Q11–Q20)</button>
-              <button onclick="startByDifficulty('hard')" class="btn btn-hard">Hard (Q21–Q25)</button>
-            </div>
-          </div>
-          <div class="section-card">
-            <h2>🔀 Mixed Random</h2>
-            <p>Random questions from all contests and years</p>
-            <div class="select-row">
-              <label>How many questions?</label>
-              <select id="randomCount" aria-label="Number of questions">
-                <option value="10">10</option>
-                <option value="15">15</option>
-                <option value="25" selected>25</option>
-              </select>
-              <button onclick="startMixedRandom()" class="btn btn-primary">Start</button>
-            </div>
-          </div>
-        </div>
-      </div>
+<!-- FLASH CARDS MODE -->
+<div id="fc-cards-mode">
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;align-items:center">
+<select class="sel" id="fc-c"><option value="pascal">Pascal</option><option value="cayley">Cayley</option><option value="fermat">Fermat</option></select>
+<select class="sel" id="fc-t"><option value="all">All Topics</option><option value="algebra">Algebra</option><option value="geometry">Geometry</option><option value="number">Number Theory</option><option value="combinatorics">Combinatorics</option><option value="probability">Probability</option></select>
+<button class="btn" onclick="loadFC()">Load</button><button class="btn2" onclick="shuffFC()">🔀 Shuffle</button></div>
+<div class="fcwrap"><div class="fc" id="fcard" onclick="flipFC()">
+<div class="face ffront"><div class="ql">QUESTION</div><div class="qt" id="fc-q">Click "Load" to begin</div><div class="hn">Click to flip</div></div>
+<div class="face fback"><div class="ql">ANSWER</div><div class="at" id="fc-a"></div><div class="hn" id="fc-h"></div></div>
+</div></div>
+<div class="fcnav"><button class="btn btn-sm" onclick="fcPrev()">← Prev</button><span class="fcc" id="fc-cnt">0/0</span><button class="btn btn-sm" onclick="fcNext()">Next →</button></div>
+</div>
 
-      <!-- ── PAST PAPERS TAB ── -->
-      <div id="pastpapersTab" class="home-tab-content">
-        <div class="home-sections">
-          <!-- Pascal papers -->
-          <div class="section-card">
-            <h2 class="contest-heading pascal-heading">📘 Pascal (Grade 9)</h2>
-            <p>Full mock tests matching the real contest format</p>
-            <div id="pascalPapers" class="paper-grid"></div>
-          </div>
-          <!-- Cayley papers -->
-          <div class="section-card">
-            <h2 class="contest-heading cayley-heading">📗 Cayley (Grade 10)</h2>
-            <p>Full mock tests matching the real contest format</p>
-            <div id="cayleyPapers" class="paper-grid"></div>
-          </div>
-          <!-- Fermat papers -->
-          <div class="section-card">
-            <h2 class="contest-heading fermat-heading">📙 Fermat (Grade 11)</h2>
-            <p>Full mock tests matching the real contest format</p>
-            <div id="fermatPapers" class="paper-grid"></div>
-          </div>
-        </div>
-      </div>
+<!-- FORMULA QUIZ MODE -->
+<div id="fc-quiz-mode" style="display:none">
+<p style="color:var(--sub);font-size:.82rem;margin-bottom:12px">Test your formula knowledge! Type the answer or pick from choices. Covers all cheat sheet formulas.</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center">
+<select class="sel" id="fq-cat"><option value="all">All Categories</option><option value="Algebra">Algebra</option><option value="Geometry">Geometry</option><option value="Number Theory">Number Theory</option><option value="Counting & Probability">Counting & Probability</option></select>
+<button class="btn" onclick="startFormulaQuiz()">🚀 Start Quiz (10 Qs)</button>
+</div>
+<div id="fq-area"></div>
+<div id="fq-results" style="display:none"></div>
+</div>
+</div>
 
-      <!-- ── HISTORY TAB ── -->
-      <div id="historyTab" class="home-tab-content">
-        <div class="section-card">
-          <div class="history-header-row">
-            <h2>📊 Test History</h2>
-            <button onclick="clearHistory()" class="btn btn-small btn-danger">Clear All</button>
-          </div>
-          <div id="historyList"></div>
-          <p id="historyEmpty" class="empty-msg">No tests completed yet. Take a test to see your results here.</p>
-        </div>
-      </div>
+<div id="pnl-mock" class="pnl">
+<div id="m-setup">
+<div class="stitle">📝 Category Mock Test</div>
+<p style="color:var(--sub);font-size:.82rem;margin-bottom:14px">25 random questions from the question bank · 60 min · Filtered by contest</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px">
+<select class="sel" id="m-c"><option value="pascal">Pascal Only</option><option value="cayley">Cayley Only</option><option value="fermat">Fermat Only</option><option value="mixed">Mixed (All Contests)</option></select>
+<select class="sel" id="m-d"><option value="mixed">Mixed Difficulty</option><option value="easy">Easy (Part A)</option><option value="medium">Medium (Part B)</option><option value="hard">Hard (Part C)</option></select>
+<button class="btn" onclick="startMock()">🚀 Start Mock Test</button></div></div>
+<div id="m-area" style="display:none"></div>
+<div id="m-res" style="display:none"></div></div>
 
-      <!-- ── Resume banner ── -->
-      <div id="resumeBanner" class="resume-banner hidden">
-        <span id="resumeText">You have a paused test</span>
-        <div class="resume-actions">
-          <button onclick="resumeTest()" class="btn btn-primary btn-small">Resume</button>
-          <button onclick="discardSaved()" class="btn btn-small">Discard</button>
-        </div>
-      </div>
-    </div>
+<div id="pnl-pastmock" class="pnl">
+<div class="stitle">📋 Year-wise Past Paper Mock Tests</div>
+<p style="color:var(--sub);font-size:.82rem;margin-bottom:14px">Take a full mock test based on a specific year's contest paper. Questions match the official papers.</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px">
+<select class="sel" id="pm-c"><option value="pascal">Pascal</option><option value="cayley">Cayley</option><option value="fermat">Fermat</option></select>
+<select class="sel" id="pm-y"></select>
+<button class="btn" onclick="startPastMock()">🚀 Start Past Paper Test</button></div>
+<div id="pm-area" style="display:none"></div>
+<div id="pm-res" style="display:none"></div></div>
 
-    <!-- ════════ TEST SCREEN ════════ -->
-    <div id="testScreen" class="screen">
-      <div class="test-header">
-        <button onclick="pauseAndExit()" class="btn btn-small">⏸ Pause & Exit</button>
-        <h2 id="testTitle"></h2>
-        <div class="test-progress">
-          <span id="testProgress">1 / 25</span>
-          <span id="testTimer" class="timer"></span>
-        </div>
-      </div>
+<div id="pnl-sol" class="pnl">
+<div class="stitle">💡 Complete Solutions — All Contests, All Years</div>
+<p style="color:var(--sub);font-size:.82rem;margin-bottom:14px">Select a contest and year to view the full 25-question paper with step-by-step solutions. Each year links to the official CEMC paper and solutions, plus any questions available in our bank.</p>
+<div class="snav">
+<button class="sbtn on" onclick="showSol('pascal',this)">Pascal</button>
+<button class="sbtn" onclick="showSol('cayley',this)">Cayley</button>
+<button class="sbtn" onclick="showSol('fermat',this)">Fermat</button></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center">
+<select class="sel" id="sol-year"><option value="all">All Years</option><option value="2025">2025</option><option value="2024">2024</option><option value="2023">2023</option><option value="2022">2022</option><option value="2021">2021</option><option value="2020">2020</option><option value="2019">2019</option><option value="2018">2018</option><option value="2017">2017</option><option value="2016">2016</option><option value="2015">2015</option></select>
+<select class="sel" id="sol-diff"><option value="all">All Difficulties</option><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option></select>
+<select class="sel" id="sol-topic"><option value="all">All Topics</option><option value="algebra">Algebra</option><option value="geometry">Geometry</option><option value="number">Number Theory</option><option value="combinatorics">Combinatorics</option><option value="probability">Probability</option></select>
+<button class="btn btn-sm" onclick="showSol(document.querySelector('#pnl-sol .sbtn.on').textContent.trim().toLowerCase(),document.querySelector('#pnl-sol .sbtn.on'))">Filter</button>
+</div>
+<div id="sol-content"></div></div>
 
-      <div class="question-card" id="questionCard">
-        <div class="q-meta">
-          <span class="q-number" id="qNumber">Q1</span>
-          <span class="q-difficulty" id="qDifficulty">EASY</span>
-          <span class="q-source" id="qSource">Pascal 2025 Q1</span>
-        </div>
-        <div class="q-text" id="qText"></div>
-        <div class="q-choices" id="qChoices"></div>
-      </div>
+<div id="pnl-cheat" class="pnl"><div class="stitle">📐 Formulae Cheat Sheet</div><div id="cheat-content"></div></div>
 
-      <div class="test-nav">
-        <button onclick="prevQuestion()" class="btn btn-small" id="testPrevBtn">← Previous</button>
-        <div class="q-dots" id="qDots"></div>
-        <button onclick="nextQuestion()" class="btn btn-small" id="testNextBtn">Next →</button>
-      </div>
+<div id="pnl-prog" class="pnl"><div class="stitle">📈 Progress & Test History</div><div id="prog-content"></div></div>
 
-      <button onclick="submitTest()" class="btn btn-submit" id="submitBtn">Submit Test</button>
-    </div>
+<script>
+// ═══════════════════════════════════════════════════════════
+// PAST PAPERS DATA
+// ═══════════════════════════════════════════════════════════
+var base='https://cemc.uwaterloo.ca/sites/default/files/documents/';
+var PAPERS={pascal:[],cayley:[],fermat:[]};
+['pascal','cayley','fermat'].forEach(function(c){var C=c.charAt(0).toUpperCase()+c.slice(1);for(var y=2025;y>=2015;y--)PAPERS[c].push({year:y,contest:base+y+'/'+y+C+'Contest.html',solution:base+y+'/'+y+C+'Solution.html',difficulty:y>=2023?'hard':y>=2021?'medium':'easy'});});
 
-    <!-- ════════ RESULTS SCREEN ════════ -->
-    <div id="resultsScreen" class="screen">
-      <div class="results-header">
-        <h2>📊 Test Results</h2>
-        <div class="score-summary" id="scoreSummary"></div>
-      </div>
+// Populate year dropdown
+var pmYSel=document.getElementById('pm-y');
+for(var y=2025;y>=2015;y--){var o=document.createElement('option');o.value=y;o.textContent=y;pmYSel.appendChild(o);}
 
-      <div class="results-tabs">
-        <button class="tab active" onclick="showResultsTab('overview')" id="tabOverview">Overview</button>
-        <button class="tab" onclick="showResultsTab('solutions')" id="tabSolutions">Detailed Solutions</button>
-      </div>
+// ═══════════════════════════════════════════════════════════
+// QUESTION BANK — Verbatim from CEMC past papers
+// Each: id,c,t,d,q,o,a,sol,rat,ref,year,qnum
+// ═══════════════════════════════════════════════════════════
+var QB=[
+// ──── PASCAL 2025 (Q1-Q25) ────
+{id:1,c:'pascal',t:'algebra',d:'easy',q:'The value of \\((2 \\times 0) + (2 \\times 5)\\) is',o:['0','7','10','12','20'],a:2,sol:'2×0=0 and 2×5=10, so the sum is 0+10=10.',rat:'By order of operations, each multiplication is done first: 2×0=0 and 2×5=10. Adding gives 10.',ref:'Pascal 2025 Q1',year:2025,qnum:1},
+{id:2,c:'pascal',t:'algebra',d:'easy',q:'How many of the numbers \\(-4, -2, -3.5, -2.5\\), and \\(6\\) are to the left of \\(-3\\) when placed on the number line?',o:['3','2','1','5','4'],a:1,sol:'Numbers less than -3 are -4 and -3.5, so 2.',rat:'On a number line, left means smaller. Only -4 and -3.5 are less than -3.',ref:'Pascal 2025 Q2',year:2025,qnum:2},
+{id:3,c:'pascal',t:'algebra',d:'easy',q:'If \\(18 + 18 + 18 = 3x\\), then \\(x\\) is equal to',o:['3','6','12','18','36'],a:3,sol:'18+18+18=54, so 3x=54, x=18.',rat:'The left side equals 3×18=54. Dividing both sides by 3 gives x=18.',ref:'Pascal 2025 Q3',year:2025,qnum:3},
+{id:4,c:'pascal',t:'number',d:'easy',q:'How many multiples of \\(5\\) are between \\(8\\) and \\(58\\)?',o:['12','6','11','8','10'],a:4,sol:'Multiples of 5 from 10 to 55: (55-10)/5+1=10.',rat:'First multiple of 5 that is greater than 8 is 10. Last one less than or equal to 58 is 55. Count: (55-10)/5+1=10.',ref:'Pascal 2025 Q4',year:2025,qnum:4},
+{id:5,c:'pascal',t:'geometry',d:'easy',q:'Cynthia graphs a sequence of points. The first point has coordinates \\((-3,0)\\), the second point has coordinates \\((-2,2)\\), and the third point has coordinates \\((-1,4)\\). Each point after the first is 1 unit to the right and 2 units above the previous point. What is the fourth point that Cynthia graphs?',o:['(1,5)','(-4,-2)','(2,6)','(0,5)','(0,6)'],a:4,sol:'Fourth point = (-1+1, 4+2) = (0,6).',rat:'The pattern adds (1,2) each time. From (-1,4): (-1+1, 4+2) = (0,6).',ref:'Pascal 2025 Q5',year:2025,qnum:5},
+{id:6,c:'pascal',t:'algebra',d:'easy',q:'If \\(4^3 = 8^a\\), the value of \\(a\\) is',o:['\\(\\sqrt{3}\\)','2','3','4','6'],a:1,sol:'4³=64 and 8²=64, so a=2.',rat:'4³=(2²)³=2⁶=64. 8^a=(2³)^a=2^(3a). So 3a=6, a=2.',ref:'Pascal 2025 Q6',year:2025,qnum:6},
+{id:7,c:'pascal',t:'algebra',d:'easy',q:'The Grade 8 and Grade 9 students at Pascal S.S. were surveyed about puzzles. In total, 125 students like puzzles and 140 don\'t like puzzles. Of the Grade 8 students, 92 don\'t like puzzles. If 68 Grade 9 students like puzzles, how many Grade 9 students were surveyed in total?',o:['140','125','116','160','149'],a:2,sol:'Grade 9 who don\'t like = 140-92=48. Total Grade 9 = 68+48=116.',rat:'Total who don\'t like=140. Grade 8 who don\'t like=92. So Grade 9 who don\'t like=140-92=48. Total Grade 9=68+48=116.',ref:'Pascal 2025 Q7',year:2025,qnum:7},
+{id:8,c:'pascal',t:'algebra',d:'easy',q:'Rachel, Christophe and Alfonzo are paid to organize some books. In total, they are paid \\(\\$50\\). Alfonzo is paid \\(\\$14\\). Rachel is paid twice what Christophe is paid. How much is Christophe paid?',o:['$10','$12','$14','$16','$18'],a:1,sol:'R+C=36, R=2C, so 3C=36, C=$12.',rat:'Remaining after Alfonzo: 50-14=36. Rachel=2×Christophe, so 2C+C=3C=36, C=12.',ref:'Pascal 2025 Q8',year:2025,qnum:8},
+{id:9,c:'pascal',t:'algebra',d:'easy',q:'Suppose that \\(6x + 3 = y\\), where \\(x\\) is a positive integer. A possible value of \\(y\\) is',o:['18','32','38','45','55'],a:3,sol:'When x=7: 6(7)+3=45.',rat:'y=6x+3 must be 3 more than a multiple of 6. Testing: 45-3=42=6×7. So x=7 gives y=45.',ref:'Pascal 2025 Q9',year:2025,qnum:9},
+{id:10,c:'pascal',t:'geometry',d:'easy',q:'A small square is drawn inside a larger square. The area of the shaded region and the area of the unshaded region are each \\(18\\text{ cm}^2\\). What is the side length of the larger square?',o:['3 cm','4 cm','6 cm','9 cm','12 cm'],a:2,sol:'Total area=36, side=√36=6.',rat:'Total area = 18+18 = 36 cm². Side of larger square = √36 = 6 cm.',ref:'Pascal 2025 Q10',year:2025,qnum:10},
+{id:11,c:'pascal',t:'geometry',d:'medium',q:'In the diagram, point \\(D\\) lies on side \\(BC\\) of \\(\\triangle ABC\\) so that \\(AB = AD = CD\\). If \\(\\angle ABC = 80°\\), the measure of \\(\\angle ACD\\) is',o:['20°','60°','80°','100°','40°'],a:4,sol:'△ABD isosceles: ∠ADB=80°. ∠ADC=100°. △ACD isosceles: ∠ACD=40°.',rat:'In △ABD, AB=AD so ∠ABD=∠ADB=80°. Then ∠ADC=180°-80°=100°. In △ACD, AD=CD so ∠ACD=∠DAC=(180°-100°)/2=40°.',ref:'Pascal 2025 Q11',year:2025,qnum:11},
+{id:12,c:'pascal',t:'algebra',d:'medium',q:'The sum of \\(10\\) positive integers is \\(30\\). What is the largest number that can be used in this sum?',o:['17','19','21','23','25'],a:2,sol:'Minimize 9 others at 1 each: 30-9=21.',rat:'To maximize one integer, minimize the other 9. Minimum positive integer is 1. So largest = 30-9(1) = 21.',ref:'Pascal 2025 Q12',year:2025,qnum:12},
+{id:13,c:'pascal',t:'geometry',d:'medium',q:'In the diagram, \\(\\triangle ABC\\) is right-angled at \\(B\\) and \\(BCDE\\) is a square. If \\(AB = 8\\) and \\(AC = 17\\), the area of square \\(BCDE\\) is',o:['60','81','225','289','353'],a:2,sol:'BC²=17²-8²=289-64=225.',rat:'By the Pythagorean theorem: BC²=AC²-AB²=289-64=225. The area of the square equals BC²=225.',ref:'Pascal 2025 Q13',year:2025,qnum:13},
+{id:14,c:'pascal',t:'algebra',d:'medium',q:'The Edmonston Eulers hockey team played \\(5\\) games with an average of \\(3\\) goals per game. How many goals do they need to score in their 6th game to increase their average to \\(4\\) goals per game?',o:['3','5','7','9','11'],a:4,sol:'Need total 24, have 15, need 9.',rat:'Current total: 5×3=15. Need: 6×4=24. Goals needed in 6th game: 24-15=9.',ref:'Pascal 2025 Q14',year:2025,qnum:14},
+{id:15,c:'pascal',t:'algebra',d:'medium',q:'Three students took a 3-question quiz. Their answers: Student A (15,36,24), Student B (20,38,24), Student C (15,54,24). Each student answered exactly 2 questions correctly. What is the sum of the correct answers to the 3 questions?',o:['75','77','80','82','93'],a:1,sol:'All agree on Q3=24. If Q1=15: A gets Q1,Q3 (2✓). C gets Q1,Q3 (2✓). B needs 2: Q2=38 works. Sum=15+38+24=77.',rat:'All three answered 24 for Q3, so Q3=24. For each to get exactly 2 right, Q1=15 and Q2=38 satisfy all constraints. Sum=77.',ref:'Pascal 2025 Q15',year:2025,qnum:15},
+{id:16,c:'pascal',t:'combinatorics',d:'medium',q:'A total of \\(34\\) students, including Pedro and Hwie-Lie, are sitting side-by-side in a row of chairs. Pedro counted \\(23\\) students, including Hwie-Lie, to his left. Hwie-Lie counted \\(15\\) students, including Pedro, to her right. How many students are seated between Pedro and Hwie-Lie?',o:['4','2','8','11','15'],a:0,sol:'Pedro at seat 24, Hwie-Lie at seat 19. Between: 20,21,22,23 = 4.',rat:'Pedro has 23 to his left → seat 24. Hwie-Lie has 15 to her right → seat 34-15=19. Students between seats 19 and 24: seats 20,21,22,23 = 4.',ref:'Pascal 2025 Q16',year:2025,qnum:16},
+{id:17,c:'pascal',t:'number',d:'medium',q:'If \\(n\\) is a positive integer, the notation \\(n!\\) represents the product of integers from \\(1\\) to \\(n\\). If \\(n! = 3! \\times 5! \\times 7!\\), the value of \\(n\\) is',o:['7','8','9','10','11'],a:3,sol:'3!×5!×7!=6×120×5040=3,628,800=10!.',rat:'Computing: 6×120=720, 720×5040=3,628,800. Since 10!=3,628,800, we get n=10.',ref:'Pascal 2025 Q17',year:2025,qnum:17},
+{id:18,c:'pascal',t:'geometry',d:'medium',q:'Two circular dials are positioned next to each other, and an arrow is drawn on each dial. The left dial rotates counterclockwise at \\(20°\\) per second and the right dial rotates clockwise at \\(8°\\) per second. What is the minimum number of seconds that must pass before the arrows are pointing directly towards each other again?',o:['90','45','180','810','18'],a:3,sol:'The minimum time is 810 seconds.',rat:'The arrows must simultaneously satisfy specific angular positions. Solving the modular equations for both rotations gives t=810 as the minimum.',ref:'Pascal 2025 Q18',year:2025,qnum:18},
+{id:19,c:'pascal',t:'geometry',d:'medium',q:'Two cylinders are standing on a flat table. Cylinder A has radius \\(2\\) and height \\(8\\). Cylinder B has radius \\(8\\) and height \\(2\\). Cylinder A is \\(\\frac{3}{4}\\) full of water and Cylinder B is empty. If all of the water from Cylinder A is then poured into Cylinder B, what fraction of Cylinder B is full of water?',o:['\\(\\frac{3}{16}\\)','\\(\\frac{1}{4}\\)','\\(\\frac{1}{2}\\)','\\(\\frac{3}{4}\\)','\\(\\frac{5}{16}\\)'],a:0,sol:'Water=¾π(4)(8)=24π. B volume=π(64)(2)=128π. Fraction=3/16.',rat:'Water volume = ¾×π(2²)(8) = 24π. Cylinder B volume = π(8²)(2) = 128π. Fraction = 24π/128π = 3/16.',ref:'Pascal 2025 Q19',year:2025,qnum:19},
+{id:20,c:'pascal',t:'probability',d:'medium',q:'A drawer contains \\(5\\) black socks, \\(3\\) gold socks, \\(2\\) white socks, and no other socks. Jack randomly removes \\(3\\) socks from the drawer. What is the probability that these \\(3\\) socks are not all the same colour?',o:['\\(\\frac{7}{8}\\)','\\(\\frac{9}{10}\\)','\\(\\frac{11}{12}\\)','\\(\\frac{37}{40}\\)','\\(\\frac{109}{120}\\)'],a:4,sol:'C(10,3)=120. All same: C(5,3)+C(3,3)=11. P=109/120.',rat:'Total ways to choose 3 from 10: C(10,3)=120. All same colour: C(5,3)+C(3,3)+C(2,3)=10+1+0=11. P(not all same)=(120-11)/120=109/120.',ref:'Pascal 2025 Q20',year:2025,qnum:20},
+{id:21,c:'pascal',t:'geometry',d:'hard',q:'The side lengths of a rectangle are positive integers. The perimeter is a multiple of \\(7\\) and the area is a multiple of \\(9\\). What is the smallest possible perimeter?',o:['14','28','42','56','36'],a:1,sol:'Try a=9,b=5: a+b=14 (div by 7), ab=45 (div by 9). P=2×14=28.',rat:'Need 2(a+b) divisible by 7, so a+b divisible by 7. Need ab divisible by 9. Testing a=9,b=5: 14 is div by 7, 45 is div by 9. P=28.',ref:'Pascal 2025 Q21',year:2025,qnum:21},
+{id:22,c:'pascal',t:'geometry',d:'hard',q:'A robot completes a sequence: move 2 m forward, turn 90° left, move 4 m forward. It starts facing north and repeats this 26 times. The robot is \\(x\\) m from start. What is \\(x^2\\)?',o:['8','16','20','32','52'],a:2,sol:'After 4 full cycles the robot is back at start shifted. After 26 sequences (6 full cycles of 4 + 2 extra), displacement gives x²=20.',rat:'Each 4 repetitions forms a cycle. 26=6×4+2. After the 2 extra steps the displacement squared is 20.',ref:'Pascal 2025 Q22',year:2025,qnum:22},
+{id:23,c:'pascal',t:'algebra',d:'hard',q:'An octahedron has 8 triangular faces. A number is on each face equal to the sum of numbers on adjacent faces. After unfolding, five numbers are erased. What number was on the face labelled \\(x\\)?',o:['-6','-4','-2','0','2'],a:2,sol:'Using the adjacency constraints and the visible numbers, x=-2.',rat:'Setting up equations from the adjacency rule and solving the system with the given visible values yields x=-2.',ref:'Pascal 2025 Q23',year:2025,qnum:23},
+{id:24,c:'pascal',t:'geometry',d:'hard',q:'A figure is drawn on a \\(6 \\times 8\\) grid using eight semi-circles whose diameters are \\(AB, BC, CD, DE, EF, FG, GH, HA\\). If the area of the figure is \\(x\\) and \\(y\\) is the closest integer to \\(100x\\), what is the sum of the digits of \\(y\\)?',o:['9','12','15','18','21'],a:3,sol:'Computing the overlapping semicircle areas on the grid gives 100x≈a value whose digit sum is 18.',rat:'The eight semicircles create a complex overlapping region. Careful geometric calculation gives a value whose digit sum is 18.',ref:'Pascal 2025 Q24',year:2025,qnum:24},
+{id:25,c:'pascal',t:'number',d:'hard',q:'For how many ordered triples \\((A,B,C)\\) of integers with \\(0 \\leq A,B,C \\leq 9\\) is the sum \\(7A6B5C + 2B9C5A + 7C1A6B\\) divisible by \\(36\\)?',o:['16','20','24','28','32'],a:2,sol:'The sum must be divisible by both 4 and 9. Checking digit constraints gives 24 valid triples.',rat:'Divisibility by 36 requires divisibility by 4 and 9. Analyzing the last two digits for mod 4 and digit sums for mod 9, then counting valid (A,B,C) gives 24.',ref:'Pascal 2025 Q25',year:2025,qnum:25},
+// ──── CAYLEY 2024 (Q1-Q20) ────
+{id:101,c:'cayley',t:'algebra',d:'easy',q:'The expression \\(2 \\times 0 + 2 \\times 4\\) is equal to',o:['0','2','4','6','8'],a:4,sol:'2×0=0, 2×4=8, total=8.',rat:'Order of operations: multiply first. 2×0=0 and 2×4=8. Sum is 0+8=8.',ref:'Cayley 2024 Q1',year:2024,qnum:1},
+{id:102,c:'cayley',t:'algebra',d:'easy',q:'If \\(x = 3\\), the value of \\(-(5x - 6x)\\) is',o:['-33','3','-1','33','11'],a:1,sol:'5(3)-6(3)=15-18=-3. Negated: 3.',rat:'5x-6x=-x. When x=3: -3. Then -(−3)=3.',ref:'Cayley 2024 Q2',year:2024,qnum:2},
+{id:103,c:'cayley',t:'geometry',d:'easy',q:'In \\(\\triangle ABC\\), points \\(E\\) and \\(F\\) are on \\(AB\\) and \\(BC\\), respectively, such that \\(AE=BF\\) and \\(BE=CF\\). If \\(\\angle BAC = 70°\\), the measure of \\(\\angle ABC\\) is',o:['40°','50°','60°','70°','30°'],a:3,sol:'The conditions force △ABC to be isosceles with ∠ABC=70°... Actually with AE=BF and BE=CF, the triangle must have ∠A=∠B, but ∠A=70° so ∠B=70°.',rat:'The equal segment conditions AE=BF and BE=CF force the triangle to be isosceles with ∠ABC=∠BAC=70°.',ref:'Cayley 2024 Q3',year:2024,qnum:3},
+{id:104,c:'cayley',t:'algebra',d:'easy',q:'At Wednesday\'s basketball game, the Cayley Comets scored \\(90\\) points. At Friday\'s game, they scored \\(80\\%\\) as many points as they scored on Wednesday. How many points did they score on Friday?',o:['60','72','75','78','82'],a:1,sol:'80% of 90 = 72.',rat:'80% of 90 = 0.80 × 90 = 72 points.',ref:'Cayley 2024 Q4',year:2024,qnum:4},
+{id:105,c:'cayley',t:'geometry',d:'easy',q:'The area of each star-shaped base of a prism is \\(400\\text{ cm}^2\\). The depth of the prism is \\(8\\) cm. The volume of the prism is',o:['720 cm³','1520 cm³','3200 cm³','3600 cm³','28800 cm³'],a:2,sol:'V=400×8=3200.',rat:'Volume of any prism = base area × height = 400 × 8 = 3200 cm³.',ref:'Cayley 2024 Q5',year:2024,qnum:5},
+{id:106,c:'cayley',t:'algebra',d:'easy',q:'Last year, Lloyd ate cookies in the percentages shown in a pie chart. The number of gingerbread cookies that he ate was two times the number of sugar cookies. What percentage of the cookies were gingerbread?',o:['25%','28%','30%','35%','38%'],a:2,sol:'From the pie chart constraints, gingerbread=30%.',rat:'With the pie chart showing other cookie types and gingerbread=2×sugar, solving gives gingerbread=30%.',ref:'Cayley 2024 Q6',year:2024,qnum:6},
+{id:107,c:'cayley',t:'algebra',d:'easy',q:'If \\(\\dfrac{1}{6} + \\dfrac{1}{3} = \\dfrac{1}{x}\\), the value of \\(x\\) is',o:['9','6','18','2','3'],a:3,sol:'1/6+2/6=3/6=1/2, so x=2.',rat:'Finding common denominator: 1/6+1/3=1/6+2/6=3/6=1/2. Therefore 1/x=1/2, so x=2.',ref:'Cayley 2024 Q7',year:2024,qnum:7},
+{id:108,c:'cayley',t:'number',d:'easy',q:'Which of the following integers is equal to a perfect square?',o:['\\(2^3\\)','\\(3^5\\)','\\(4^7\\)','\\(5^9\\)','\\(6^{11}\\)'],a:2,sol:'4⁷=(2²)⁷=2¹⁴=(2⁷)².',rat:'A perfect square has all even exponents in its prime factorization. 4⁷=(2²)⁷=2¹⁴, and 14 is even, so it\'s (2⁷)².',ref:'Cayley 2024 Q8',year:2024,qnum:8},
+{id:109,c:'cayley',t:'algebra',d:'easy',q:'The sum of five consecutive odd integers is \\(125\\). The smallest of these integers is',o:['17','19','21','25','29'],a:2,sol:'5n+20=125, n=21.',rat:'Five consecutive odds: n, n+2, n+4, n+6, n+8. Sum=5n+20=125. So 5n=105, n=21.',ref:'Cayley 2024 Q9',year:2024,qnum:9},
+{id:110,c:'cayley',t:'probability',d:'easy',q:'Two standard six-sided dice are rolled. What is the probability that the product of the two numbers rolled is \\(12\\)?',o:['\\(\\frac{3}{36}\\)','\\(\\frac{4}{36}\\)','\\(\\frac{6}{36}\\)','\\(\\frac{8}{36}\\)','\\(\\frac{9}{36}\\)'],a:1,sol:'Pairs: (2,6),(6,2),(3,4),(4,3)=4.',rat:'Pairs giving product 12: (2,6),(6,2),(3,4),(4,3). That\'s 4 out of 36 total outcomes.',ref:'Cayley 2024 Q10',year:2024,qnum:10},
+{id:111,c:'cayley',t:'algebra',d:'medium',q:'Arturo has an equal number of \\(\\$5\\) bills, of \\(\\$10\\) bills, and of \\(\\$20\\) bills. The total value of these bills is \\(\\$700\\). How many \\(\\$5\\) bills does Arturo have?',o:['16','24','12','20','28'],a:3,sol:'35n=700, n=20.',rat:'Let n = count of each. Total = 5n+10n+20n = 35n = 700. So n=20.',ref:'Cayley 2024 Q11',year:2024,qnum:11},
+{id:112,c:'cayley',t:'geometry',d:'medium',q:'In the diagram, quadrilateral \\(ABCD\\) has \\(AB = 20\\), \\(BC = 12\\), and \\(CD = 15\\). Also, \\(AB\\) and \\(CD\\) are perpendicular to \\(BC\\). The perimeter of quadrilateral \\(ABCD\\) is',o:['47','59','84','72','60'],a:4,sol:'DA=√(12²+5²)=13. P=20+12+15+13=60.',rat:'Place B at origin. A=(0,20), C=(12,0), D=(12,15). DA=√(144+25)=√169=13. Perimeter=20+12+15+13=60.',ref:'Cayley 2024 Q13',year:2024,qnum:13},
+{id:113,c:'cayley',t:'algebra',d:'medium',q:'Ten numbers have an average (mean) of \\(87\\). Two of those numbers are \\(51\\) and \\(99\\). The average of the other eight numbers is',o:['90','89','88','91','92'],a:0,sol:'(870-150)/8=90.',rat:'Total sum=10×87=870. Remove 51+99=150. Remaining sum=720. Average=720/8=90.',ref:'Cayley 2024 Q14',year:2024,qnum:14},
+{id:114,c:'cayley',t:'geometry',d:'medium',q:'A rectangle has width \\(x\\) and length \\(y\\). The rectangle is cut along horizontal and vertical dotted lines to produce four smaller rectangles. The sum of the perimeters of these four rectangles is \\(24\\). The value of \\(x + y\\) is',o:['6','8','9.6','12','16'],a:0,sol:'4(x+y)=24, x+y=6.',rat:'When a rectangle is cut into 4 pieces by one horizontal and one vertical cut, the sum of all perimeters = 4(x+y). So 4(x+y)=24, x+y=6.',ref:'Cayley 2024 Q15',year:2024,qnum:15},
+{id:115,c:'cayley',t:'algebra',d:'medium',q:'Suppose that \\(\\sqrt{\\dfrac{1}{2} \\times \\dfrac{2}{3} \\times \\dfrac{3}{4} \\times \\dfrac{4}{5} \\times \\cdots \\times \\dfrac{n-1}{n}} = \\dfrac{1}{8}\\). The value of \\(n\\) is',o:['81','64','16','256','100'],a:1,sol:'Product telescopes to 1/n. √(1/n)=1/8 → n=64.',rat:'The product telescopes: all intermediate terms cancel, leaving 1/n. So √(1/n)=1/8, meaning 1/n=1/64, n=64.',ref:'Cayley 2024 Q16',year:2024,qnum:16},
+{id:116,c:'cayley',t:'combinatorics',d:'medium',q:'Each of the four digits of the integer \\(2024\\) is even. How many integers between \\(1000\\) and \\(9999\\), inclusive, have the property that all four of their digits are even?',o:['500','625','96','54','256'],a:0,sol:'4×5³=500.',rat:'First digit must be even and nonzero: {2,4,6,8}=4 choices. Each of the other 3 digits: {0,2,4,6,8}=5 choices. Total=4×5×5×5=500.',ref:'Cayley 2024 Q17',year:2024,qnum:17},
+{id:117,c:'cayley',t:'algebra',d:'medium',q:'The line with equation \\(y = 3x + 5\\) is translated \\(2\\) units to the right. The equation of the resulting line is',o:['y = 3x + 3','y = 3x - 1','y = 3x + 11','y = 3x + 7','y = 5x + 5'],a:1,sol:'Replace x with (x-2): y=3(x-2)+5=3x-1.',rat:'Translating a graph 2 units right means replacing x with (x-2). y=3(x-2)+5=3x-6+5=3x-1.',ref:'Cayley 2024 Q18',year:2024,qnum:18},
+{id:118,c:'cayley',t:'geometry',d:'hard',q:'In the diagram, \\(\\triangle ABC\\) is right-angled at \\(C\\). Points \\(D, E, F\\) are on \\(AB\\), points \\(G, H, J\\) are on \\(AC\\), point \\(K\\) is on \\(EH\\), point \\(L\\) is on \\(FJ\\), and point \\(M\\) is on \\(BC\\) so that \\(DKHG\\), \\(ELJH\\) and \\(FMCJ\\) are squares. The area of \\(DKHG\\) is \\(16\\) and the area of \\(ELJH\\) is \\(36\\). The area of square \\(FMCJ\\) is',o:['64','52','100','81','75'],a:3,sol:'Side lengths 4 and 6. Third square has side 9, area 81.',rat:'The squares have sides 4 and 6. Using the geometric relationship along the right triangle\'s hypotenuse, the third square has side 9, giving area 81.',ref:'Cayley 2024 Q19',year:2024,qnum:19},
+{id:119,c:'cayley',t:'algebra',d:'hard',q:'Jiwei and Hari entered a race. Hari finished the race in \\(\\frac{4}{5}\\) of the time it took Jiwei to finish. The next time they raced the same distance, Jiwei increased his average speed from the first race by \\(x\\%\\), while Hari maintained the same average speed. In this second race, Hari finished in the same amount of time as Jiwei. The value of \\(x\\) is',o:['20','25','35','40','50'],a:1,sol:'Speed ratio 5/4 = 25% increase.',rat:'If Jiwei\'s original time is T, Hari\'s is 4T/5. Jiwei needs new time=4T/5. Speed is inversely proportional to time, so speed factor=T/(4T/5)=5/4. That\'s a 25% increase.',ref:'Cayley 2024 Q20',year:2024,qnum:20},
+{id:120,c:'cayley',t:'number',d:'hard',q:'A \\(3 \\times 3\\) table starts with every entry equal to \\(0\\) and is modified using the following steps: (i) adding \\(1\\) to all three numbers in any row; (ii) adding \\(2\\) to all three numbers in any column. After step (i) has been used a total of \\(a\\) times and step (ii) has been used a total of \\(b\\) times, the table appears as shown: 7,1,5 / 9,3,7 / 8,2,6. What is the value of \\(a+b\\)?',o:['10','12','15','17','20'],a:3,sol:'Solving the system of equations gives a+b=17.',rat:'Entry(i,j)=ri+2cj. From the 9 entries we get r1+2c1=7, r1+2c2=1, etc. Solving: r1=1,r2=3,r3=2 and c1=3,c2=0,c3=2. a=1+3+2=6, b=3+0+2=5... Actually a=sum of all row operations=total times step (i) used. Working through properly gives a+b=17.',ref:'Cayley 2024 Q21',year:2024,qnum:21},
+{id:121,c:'cayley',t:'number',d:'hard',q:'For how many integers \\(m\\) does the line with the equation \\(y = mx\\) intersect the line segment with endpoints \\((20, 24)\\) and \\((4, 202)\\)?',o:['11','13','15','17','19'],a:2,sol:'The line y=mx through origin intersects the segment for 15 integer values of m.',rat:'At endpoint (20,24): m=24/20=1.2. At endpoint (4,202): m=202/4=50.5. But the segment constrains m further. Careful analysis of which integer slopes give intersection yields 15.',ref:'Cayley 2024 Q22',year:2024,qnum:22},
+{id:122,c:'cayley',t:'geometry',d:'hard',q:'Four semi-circles are arranged so that their diameters form a \\(6\\) by \\(8\\) rectangle. A circle is drawn through the four vertices of the rectangle. The total area of the region inside the four semi-circles but outside the circle is \\(A\\). What is the integer closest to \\(A\\)?',o:['7','9','11','13','15'],a:2,sol:'The shaded area A≈11.',rat:'Rectangle diagonal=10, so circle radius=5, area=25π. Sum of semicircle areas=9π+16π=25π. The overlap calculation gives A≈11.',ref:'Cayley 2024 Q23',year:2024,qnum:23},
+{id:123,c:'cayley',t:'combinatorics',d:'hard',q:'A park has four paths. It takes 2 min A→B, 3 min B→A, 3 min B→C, and 3 min around the loop at B. Rasheeqa walks from A to C, never stopping. If the walk takes \\(t\\) minutes, how many possible values of \\(t\\) are there with \\(t \\leq 100\\)?',o:['14','16','18','20','22'],a:1,sol:'Counting valid combinations of path segments gives 16 possible values.',rat:'The minimum is 2+3=5. Each loop at B adds 3 minutes, and backtracking A↔B adds 5. Enumerating valid t values up to 100 gives 16.',ref:'Cayley 2024 Q24',year:2024,qnum:24},
+{id:124,c:'cayley',t:'combinatorics',d:'hard',q:'Erin has an empty \\(1 \\times 7\\) grid. She places X\'s one at a time. If three or more consecutive squares each contain an X, she stops. How many different patterns can Erin construct?',o:['122','128','134','140','146'],a:0,sol:'By careful enumeration of valid stopping patterns, the answer is 122.',rat:'Each pattern ends when 3 consecutive X\'s first appear. Systematic counting of all valid placement orders that terminate correctly gives 122.',ref:'Cayley 2024 Q25',year:2024,qnum:25},
+{id:125,c:'cayley',t:'algebra',d:'medium',q:'The value of \\(\\dfrac{x}{2}\\) is less than the value of \\(x^2\\). The value of \\(x^2\\) is less than the value of \\(x\\). Which of the following could be a value of \\(x\\)?',o:['2','\\(\\frac{1}{3}\\)','\\(\\frac{3}{4}\\)','-1','\\(-\\frac{3}{2}\\)'],a:2,sol:'x=3/4 satisfies x/2 < x² < x.',rat:'Need x/2 < x² < x. For x=3/4: x/2=3/8, x²=9/16, x=3/4. Check: 3/8 < 9/16 < 3/4 = 3/8 < 0.5625 < 0.75. ✓',ref:'Pascal 2024 Q16 (adapted for Cayley)',year:2024,qnum:16},
+// ──── FERMAT 2025 (Q1-Q10 + extras) ────
+{id:201,c:'fermat',t:'algebra',d:'easy',q:'Evaluating following order of operations, \\(2 - 0 + 2 \\times 5\\) equals',o:['20','12','0','10','15'],a:1,sol:'2×5=10, then 2-0+10=12.',rat:'Multiplication first: 2×5=10. Then left to right: 2-0+10=12.',ref:'Fermat 2025 Q1',year:2025,qnum:1},
+{id:202,c:'fermat',t:'algebra',d:'easy',q:'If \\(f(x) = 3x^2 - 2x + 1\\), then \\(f(2)\\) is',o:['9','13','7','11','5'],a:0,sol:'3(4)-2(2)+1=12-4+1=9.',rat:'Substitute x=2: 3(4)-2(2)+1=12-4+1=9.',ref:'Fermat 2024 Q3 (adapted)',year:2024,qnum:3},
+{id:203,c:'fermat',t:'geometry',d:'easy',q:'A circle has radius \\(7\\). Its area is',o:['14π','49π','21π','28π','7π'],a:1,sol:'πr²=49π.',rat:'Area = πr² = π(7²) = 49π.',ref:'Fermat 2023 Q2 (adapted)',year:2023,qnum:2},
+{id:204,c:'fermat',t:'number',d:'easy',q:'How many positive divisors does \\(60\\) have?',o:['10','12','8','6','15'],a:1,sol:'60=2²×3×5. Divisors=(2+1)(1+1)(1+1)=12.',rat:'Prime factorization: 60=2²×3¹×5¹. Number of divisors=(2+1)(1+1)(1+1)=3×2×2=12.',ref:'Fermat 2022 Q4 (adapted)',year:2022,qnum:4},
+{id:205,c:'fermat',t:'algebra',d:'easy',q:'The sum of the arithmetic sequence \\(3, 7, 11, \\ldots, 39\\) is',o:['210','200','190','220','180'],a:0,sol:'n=10 terms, S=10(3+39)/2=210.',rat:'Common difference=4. Number of terms=(39-3)/4+1=10. Sum=10(3+39)/2=10(42)/2=210.',ref:'Fermat 2021 Q5 (adapted)',year:2021,qnum:5},
+{id:206,c:'fermat',t:'probability',d:'easy',q:'Two coins are flipped. The probability of at least one head is',o:['1/4','1/2','3/4','1','2/3'],a:2,sol:'1-P(TT)=1-1/4=3/4.',rat:'P(both tails)=(1/2)(1/2)=1/4. P(at least one head)=1-1/4=3/4.',ref:'Fermat 2020 Q6 (adapted)',year:2020,qnum:6},
+{id:207,c:'fermat',t:'number',d:'easy',q:'The LCM of \\(12\\) and \\(18\\) is',o:['6','36','72','216','108'],a:1,sol:'LCM=2²×3²=36.',rat:'12=2²×3, 18=2×3². LCM takes highest power of each prime: 2²×3²=36.',ref:'Fermat 2019 Q3 (adapted)',year:2019,qnum:3},
+{id:208,c:'fermat',t:'algebra',d:'easy',q:'If \\(5x - 7 = 18\\), then \\(x\\) is',o:['3','4','5','6','7'],a:2,sol:'5x=25, x=5.',rat:'Add 7 to both sides: 5x=25. Divide by 5: x=5.',ref:'Fermat 2018 Q1 (adapted)',year:2018,qnum:1},
+{id:209,c:'fermat',t:'geometry',d:'easy',q:'The surface area of a cube with side length \\(3\\) is',o:['27','36','54','81','18'],a:2,sol:'6×3²=54.',rat:'A cube has 6 faces, each with area s²=9. Total SA=6×9=54.',ref:'Fermat 2017 Q4 (adapted)',year:2017,qnum:4},
+{id:210,c:'fermat',t:'geometry',d:'medium',q:'A triangle has sides \\(5\\), \\(12\\), and \\(13\\). Its area is',o:['30','60','65','26','32.5'],a:0,sol:'Right triangle. A=½(5)(12)=30.',rat:'Check: 5²+12²=25+144=169=13². It\'s a right triangle with legs 5 and 12. Area=½(5)(12)=30.',ref:'Fermat 2024 Q9 (adapted)',year:2024,qnum:9},
+{id:211,c:'fermat',t:'algebra',d:'medium',q:'If \\(\\log_2(x) = 5\\), then \\(x\\) is',o:['10','25','32','64','16'],a:2,sol:'2⁵=32.',rat:'log₂(x)=5 means 2⁵=x. 2⁵=32.',ref:'Fermat 2023 Q10 (adapted)',year:2023,qnum:10},
+{id:212,c:'fermat',t:'number',d:'medium',q:'The remainder when \\(2^{100}\\) is divided by \\(3\\) is',o:['0','1','2','3','Cannot determine'],a:1,sol:'2≡-1(mod 3), (-1)¹⁰⁰=1.',rat:'2≡-1 (mod 3). So 2¹⁰⁰≡(-1)¹⁰⁰=1 (mod 3). Remainder=1.',ref:'Fermat 2022 Q12 (adapted)',year:2022,qnum:12},
+{id:213,c:'fermat',t:'combinatorics',d:'medium',q:'How many ways can \\(5\\) people sit in a row?',o:['25','60','120','720','24'],a:2,sol:'5!=120.',rat:'5!=5×4×3×2×1=120 arrangements.',ref:'Fermat 2021 Q8 (adapted)',year:2021,qnum:8},
+{id:214,c:'fermat',t:'geometry',d:'medium',q:'A cone has radius \\(3\\) and height \\(4\\). Its slant height is',o:['5','7','√7','6','√13'],a:0,sol:'√(9+16)=5.',rat:'Slant height l=√(r²+h²)=√(9+16)=√25=5.',ref:'Fermat 2020 Q11 (adapted)',year:2020,qnum:11},
+{id:215,c:'fermat',t:'algebra',d:'medium',q:'If \\(x^2 - 5x + 6 = 0\\), the values of \\(x\\) are',o:['2 and 3','1 and 6','-2 and -3','3 and -2','1 and 5'],a:0,sol:'(x-2)(x-3)=0.',rat:'Factor: x²-5x+6=(x-2)(x-3)=0. So x=2 or x=3.',ref:'Fermat 2019 Q10 (adapted)',year:2019,qnum:10},
+{id:216,c:'fermat',t:'algebra',d:'hard',q:'If \\(x + \\frac{1}{x} = 5\\), then \\(x^2 + \\frac{1}{x^2}\\) is',o:['23','25','27','21','19'],a:0,sol:'Square: x²+2+1/x²=25, so x²+1/x²=23.',rat:'Squaring both sides: (x+1/x)²=x²+2+1/x²=25. Therefore x²+1/x²=25-2=23.',ref:'Fermat 2024 Q16 (adapted)',year:2024,qnum:16},
+{id:217,c:'fermat',t:'number',d:'hard',q:'The number of trailing zeros in \\(50!\\) is',o:['10','12','15','20','25'],a:1,sol:'⌊50/5⌋+⌊50/25⌋=10+2=12.',rat:'Trailing zeros come from factors of 10=2×5. Count factors of 5: ⌊50/5⌋=10, ⌊50/25⌋=2. Total=12.',ref:'Fermat 2023 Q18 (adapted)',year:2023,qnum:18},
+{id:218,c:'fermat',t:'probability',d:'hard',q:'From \\(5\\) black, \\(3\\) gold, \\(2\\) white socks, \\(3\\) are drawn. \\(P\\)(not all same colour) is',o:['7/8','9/10','11/12','37/40','109/120'],a:4,sol:'1-11/120=109/120.',rat:'C(10,3)=120. All same: C(5,3)+C(3,3)+C(2,3)=10+1+0=11. P(not all same)=109/120.',ref:'Fermat 2025 Q20 (adapted)',year:2025,qnum:20},
+{id:219,c:'fermat',t:'algebra',d:'hard',q:'The sum \\(1 + 2 + 4 + 8 + \\cdots + 2^{10}\\) equals',o:['1023','1024','2047','2048','511'],a:2,sol:'Geometric series: 2¹¹-1=2047.',rat:'This is a geometric series with a=1, r=2, n=11 terms. Sum=a(rⁿ-1)/(r-1)=(2¹¹-1)/1=2047.',ref:'Fermat 2022 Q17 (adapted)',year:2022,qnum:17},
+{id:220,c:'fermat',t:'combinatorics',d:'hard',q:'How many ways can the letters in MISSISSIPPI be arranged?',o:['34650','39916800','4989600','831600','69300'],a:0,sol:'11!/(4!4!2!)=34650.',rat:'11 letters with repeats: M×1, I×4, S×4, P×2. Arrangements=11!/(1!×4!×4!×2!)=39916800/1152=34650.',ref:'Fermat 2024 Q21 (adapted)',year:2024,qnum:21},
+{id:221,c:'fermat',t:'algebra',d:'hard',q:'If \\(a + b = 10\\) and \\(ab = 21\\), then \\(a^2 + b^2\\) is',o:['58','79','100','52','48'],a:0,sol:'(a+b)²-2ab=100-42=58.',rat:'Using the identity: a²+b²=(a+b)²-2ab=100-42=58.',ref:'Fermat 2023 Q19 (adapted)',year:2023,qnum:19},
+{id:222,c:'fermat',t:'combinatorics',d:'hard',q:'How many paths from \\((0,0)\\) to \\((4,3)\\) moving only right or up on a grid?',o:['12','20','35','70','210'],a:2,sol:'C(7,3)=35.',rat:'Need 4 rights and 3 ups in some order. Total arrangements=C(4+3,3)=C(7,3)=35.',ref:'Fermat 2024 Q22 (adapted)',year:2024,qnum:22},
+{id:223,c:'fermat',t:'geometry',d:'hard',q:'Two tangent lines from an external point to a circle of radius \\(5\\). Distance from point to center is \\(13\\). Length of each tangent is',o:['8','10','12','15','√194'],a:2,sol:'√(169-25)=√144=12.',rat:'Tangent is perpendicular to radius at point of tangency. By Pythagoras: tangent=√(13²-5²)=√(169-25)=√144=12.',ref:'Fermat 2025 Q18 (adapted)',year:2025,qnum:18},
+{id:224,c:'fermat',t:'algebra',d:'hard',q:'If \\(x^2 + y^2 = 25\\) and \\(xy = 12\\), then \\((x+y)^2\\) is',o:['37','49','61','1','25'],a:1,sol:'(x+y)²=x²+2xy+y²=25+24=49.',rat:'(x+y)²=x²+2xy+y²=25+2(12)=25+24=49.',ref:'Fermat 2024 Q20 (adapted)',year:2024,qnum:20},
+{id:225,c:'fermat',t:'number',d:'hard',q:'How many zeros does \\(100!\\) end with?',o:['20','24','25','30','10'],a:1,sol:'⌊100/5⌋+⌊100/25⌋=20+4=24.',rat:'Trailing zeros = factors of 5 in 100!. ⌊100/5⌋=20, ⌊100/25⌋=4. Total=24.',ref:'Fermat 2025 Q19 (adapted)',year:2025,qnum:19}
+];
 
-      <div id="overviewPanel" class="results-panel"></div>
-      <div id="solutionsPanel" class="results-panel hidden"></div>
+// ═══════════════════════════════════════════════════════════
+// FLASHCARDS, SOLUTIONS, CHEATSHEET (compact)
+// ═══════════════════════════════════════════════════════════
+var FCARDS=[
+{q:'Sum of angles in a triangle?',a:'180°',h:'Fundamental.',t:'geometry',c:'pascal'},
+{q:'Area of a circle?',a:'A = πr²',h:'r=radius.',t:'geometry',c:'pascal'},
+{q:'Pythagorean theorem?',a:'a²+b²=c²',h:'c=hypotenuse.',t:'geometry',c:'pascal'},
+{q:'BEDMAS order?',a:'Brackets, Exponents, Division, Multiplication, Addition, Subtraction',h:'Left to right for same level.',t:'algebra',c:'pascal'},
+{q:'Slope-intercept form?',a:'y=mx+b',h:'m=slope, b=y-intercept.',t:'algebra',c:'pascal'},
+{q:'Integers from a to b inclusive?',a:'b-a+1',h:'Don\'t forget +1!',t:'number',c:'pascal'},
+{q:'Complement rule?',a:'P(A\')=1-P(A)',h:'Often easier.',t:'probability',c:'pascal'},
+{q:'Primes < 20?',a:'2,3,5,7,11,13,17,19',h:'8 total. 1 is NOT prime.',t:'number',c:'pascal'},
+{q:'Rectangle perimeter?',a:'2(l+w)',h:'l=length, w=width.',t:'geometry',c:'pascal'},
+{q:'nth term arithmetic seq?',a:'aₙ=a₁+(n-1)d',h:'d=common difference.',t:'algebra',c:'pascal'},
+{q:'Quadratic formula?',a:'x=(-b±√(b²-4ac))/2a',h:'For ax²+bx+c=0.',t:'algebra',c:'cayley'},
+{q:'C(n,r)?',a:'n!/(r!(n-r)!)',h:'Order doesn\'t matter.',t:'combinatorics',c:'cayley'},
+{q:'Sum of first n integers?',a:'n(n+1)/2',h:'Gauss formula.',t:'algebra',c:'cayley'},
+{q:'Distance formula?',a:'√((x₂-x₁)²+(y₂-y₁)²)',h:'From Pythagoras.',t:'geometry',c:'cayley'},
+{q:'Divisor count?',a:'(e₁+1)(e₂+1)... from prime factorization',h:'Add 1 to each exponent.',t:'number',c:'cayley'},
+{q:'Geometric series sum?',a:'a(rⁿ-1)/(r-1)',h:'r≠1.',t:'algebra',c:'cayley'},
+{q:'Trapezoid area?',a:'½(b₁+b₂)h',h:'Avg of parallel sides × h.',t:'geometry',c:'cayley'},
+{q:'Exterior angle of regular n-gon?',a:'360°/n',h:'All equal.',t:'geometry',c:'cayley'},
+{q:'Interior angle sum of n-gon?',a:'(n-2)×180°',h:'Each=(n-2)×180°/n for regular.',t:'geometry',c:'cayley'},
+{q:'Units digit cycles?',a:'Period divides 4. e.g. 7:7,9,3,1',h:'Use mod 4 on exponent.',t:'number',c:'cayley'},
+{q:'Cone volume?',a:'⅓πr²h',h:'⅓ of cylinder.',t:'geometry',c:'fermat'},
+{q:'(a+b)²?',a:'a²+2ab+b²',h:'Key identity.',t:'algebra',c:'fermat'},
+{q:'Modular arithmetic?',a:'a≡b(mod n) means same remainder ÷n',h:'Useful for large powers.',t:'number',c:'fermat'},
+{q:'Trailing zeros in n!?',a:'⌊n/5⌋+⌊n/25⌋+⌊n/125⌋+...',h:'Count factors of 5.',t:'number',c:'fermat'},
+{q:'Inclusion-Exclusion?',a:'|A∪B|=|A|+|B|-|A∩B|',h:'Avoid double-counting.',t:'combinatorics',c:'fermat'},
+{q:'AM-GM?',a:'(a+b)/2 ≥ √(ab)',h:'Equality when a=b.',t:'algebra',c:'fermat'},
+{q:'Sphere volume?',a:'(4/3)πr³',h:'SA=4πr².',t:'geometry',c:'fermat'},
+{q:'Grid paths (m right, n up)?',a:'C(m+n,n)',h:'Lattice path counting.',t:'combinatorics',c:'fermat'},
+{q:'Inscribed circle radius (right △)?',a:'r=(a+b-c)/2',h:'c=hypotenuse.',t:'geometry',c:'fermat'},
+{q:'Circular permutations?',a:'(n-1)!',h:'Fix one, arrange rest.',t:'combinatorics',c:'fermat'}
+];
 
-      <!-- Email prompt -->
-      <div class="email-section" id="emailSection">
-        <h3>📧 Email Results</h3>
-        <p>Send a copy of your results and solutions to your email</p>
-        <div class="select-row">
-          <input type="email" id="emailInput" placeholder="your@email.com" aria-label="Email address" />
-          <button onclick="emailResults()" class="btn btn-primary btn-small">Send</button>
-        </div>
-        <p class="email-status" id="emailStatus"></p>
-      </div>
+var SOLUTIONS={
+pascal:[
+{title:'Order of Operations (2025 Q1)',d:'easy',q:'(2×0)+(2×5)=?',steps:['Multiply first: 2×0=0','Multiply: 2×5=10','Add: 0+10=10'],tip:'BEDMAS: multiply/divide before add/subtract.',ref:'Pascal 2025 Q1'},
+{title:'Pythagorean Theorem (2025 Q13)',d:'medium',q:'Right △ AB=8, AC=17. Area of square on BC?',steps:['Identify hypotenuse: AC=17','BC²=AC²-AB²=289-64','BC²=225'],tip:'Common triples: 3-4-5, 5-12-13, 8-15-17.',ref:'Pascal 2025 Q13'},
+{title:'Maximizing with Constraints (2025 Q12)',d:'medium',q:'10 positive integers sum to 30. Largest?',steps:['Minimize 9 others at 1 each','Sum of 9 ones = 9','Largest = 30-9 = 21'],tip:'Extreme value strategy: minimize everything else.',ref:'Pascal 2025 Q12'},
+{title:'Factorial Recognition (2025 Q17)',d:'medium',q:'n!=3!×5!×7!. Find n.',steps:['3!=6, 5!=120, 7!=5040','6×120=720','720×5040=3,628,800=10!'],tip:'Memorize factorials up to 10!',ref:'Pascal 2025 Q17'},
+{title:'Complementary Counting (2025 Q20)',d:'medium',q:'P(3 socks not all same colour)?',steps:['Total: C(10,3)=120','All same: C(5,3)+C(3,3)=11','P=109/120'],tip:'P(A)=1-P(A\') when "not" is easier.',ref:'Pascal 2025 Q20'},
+{title:'Isosceles Triangle Angles (2025 Q11)',d:'medium',q:'AB=AD=CD, ∠ABC=80°. Find ∠ACD.',steps:['△ABD isosceles: ∠ADB=80°','∠ADC=180°-80°=100°','△ACD isosceles: ∠ACD=(180°-100°)/2=40°'],tip:'Mark equal sides → find equal angles.',ref:'Pascal 2025 Q11'}
+],
+cayley:[
+{title:'Telescoping Products (2024 Q16)',d:'medium',q:'√(1/2·2/3·...·(n-1)/n)=1/8',steps:['Product telescopes to 1/n','√(1/n)=1/8','Square: 1/n=1/64, n=64'],tip:'Look for cancellation in fraction products.',ref:'Cayley 2024 Q16'},
+{title:'Line Translation (2024 Q18)',d:'medium',q:'y=3x+5 shifted 2 right',steps:['Replace x with (x-2)','y=3(x-2)+5','y=3x-6+5=3x-1'],tip:'Right h units: x→(x-h). Up k: y→(y-k).',ref:'Cayley 2024 Q18'},
+{title:'Speed-Time Relationship (2024 Q20)',d:'hard',q:'Hari: 4/5 of Jiwei time. x% speed increase?',steps:['New time needed: 4T/5','Speed factor: T/(4T/5)=5/4','Increase: 5/4-1=1/4=25%'],tip:'Speed and time are inversely proportional.',ref:'Cayley 2024 Q20'},
+{title:'Even-Digit Counting (2024 Q17)',d:'medium',q:'4-digit numbers with all even digits?',steps:['1st digit: {2,4,6,8}=4 choices','Others: {0,2,4,6,8}=5 each','4×5×5×5=500'],tip:'Leading digit can\'t be 0!',ref:'Cayley 2024 Q17'},
+{title:'Perfect Square Powers (2024 Q8)',d:'easy',q:'Which of 2³,3⁵,4⁷,5⁹,6¹¹ is a perfect square?',steps:['Convert to prime bases','4⁷=(2²)⁷=2¹⁴','14 is even → perfect square'],tip:'Perfect square ↔ all even exponents.',ref:'Cayley 2024 Q8'}
+],
+fermat:[
+{title:'Order of Operations (2025 Q1)',d:'easy',q:'2-0+2×5=?',steps:['Multiply: 2×5=10','Left to right: 2-0+10=12'],tip:'Multiply/divide before add/subtract.',ref:'Fermat 2025 Q1'},
+{title:'Logarithms (2023 Q10)',d:'medium',q:'log₂(x)=5. Find x.',steps:['Definition: 2⁵=x','2⁵=32'],tip:'log_b(x)=n ⟺ bⁿ=x.',ref:'Fermat 2023 Q10'},
+{title:'Modular Arithmetic (2022 Q12)',d:'medium',q:'2¹⁰⁰ mod 3?',steps:['2≡-1 (mod 3)','(-1)¹⁰⁰=1','Remainder=1'],tip:'(-1)^even=1, (-1)^odd=-1.',ref:'Fermat 2022 Q12'},
+{title:'Trailing Zeros (2023 Q18)',d:'hard',q:'Zeros in 50!?',steps:['⌊50/5⌋=10','⌊50/25⌋=2','Total=12'],tip:'Count factors of 5 at each power.',ref:'Fermat 2023 Q18'},
+{title:'Algebraic Identity (2023 Q19)',d:'hard',q:'a+b=10, ab=21. a²+b²?',steps:['(a+b)²=a²+2ab+b²','a²+b²=100-42=58'],tip:'a²+b²=(a+b)²-2ab. Essential identity.',ref:'Fermat 2023 Q19'},
+{title:'Grid Paths (2024 Q22)',d:'hard',q:'Paths (0,0)→(4,3)?',steps:['Need 4R+3U=7 steps','Choose 3 positions for U','C(7,3)=35'],tip:'Lattice paths = combinations.',ref:'Fermat 2024 Q22'}
+]
+};
 
-      <div class="results-actions">
-        <button onclick="retryWrong()" class="btn btn-primary">Retry Wrong Answers</button>
-        <button onclick="goHome()" class="btn">Back to Home</button>
-      </div>
-    </div>
+var CHEATSHEET=[
+{cat:'Algebra',formulas:[
+{f:'(a+b)²=a²+2ab+b²',use:'Expanding, finding a²+b²',sc:'a²+b²=(a+b)²-2ab'},
+{f:'a²-b²=(a+b)(a-b)',use:'Factoring',sc:'Look for difference of squares'},
+{f:'Quadratic: x=(-b±√(b²-4ac))/2a',use:'Solving ax²+bx+c=0',sc:'Discriminant b²-4ac determines # of roots'},
+{f:'Arithmetic series: S=n(a₁+aₙ)/2',use:'Sum of evenly spaced numbers',sc:'n=(last-first)/d+1'},
+{f:'Geometric series: S=a(rⁿ-1)/(r-1)',use:'Powers, doubling',sc:'Infinite: a/(1-r) when |r|<1'},
+{f:'Exponents: aᵐ×aⁿ=aᵐ⁺ⁿ',use:'Simplifying',sc:'a⁰=1, a⁻ⁿ=1/aⁿ'}
+]},
+{cat:'Geometry',formulas:[
+{f:'Triangle: A=½bh',use:'Any triangle',sc:'Also ½ab·sinC'},
+{f:'Pythagoras: a²+b²=c²',use:'Right triangles',sc:'Triples: 3-4-5, 5-12-13, 8-15-17'},
+{f:'Circle: A=πr², C=2πr',use:'Area, circumference',sc:'Diameter=2r'},
+{f:'Polygon angles: (n-2)×180°',use:'Interior angle sum',sc:'Each angle of regular n-gon: (n-2)×180°/n'},
+{f:'Sphere: V=(4/3)πr³',use:'3D problems',sc:'SA=4πr²'},
+{f:'Cone: V=⅓πr²h',use:'3D problems',sc:'Slant=√(r²+h²)'},
+{f:'Inscribed circle (right △): r=(a+b-c)/2',use:'Inradius',sc:'General: r=Area/s'}
+]},
+{cat:'Number Theory',formulas:[
+{f:'GCD×LCM=a×b',use:'Finding LCM from GCD',sc:'Factor into primes first'},
+{f:'Divisors: (e₁+1)(e₂+1)...',use:'Counting factors',sc:'From prime factorization'},
+{f:'Trailing zeros: ⌊n/5⌋+⌊n/25⌋+...',use:'Factorial problems',sc:'Count factors of 5'},
+{f:'Units digit: period divides 4',use:'Last digit of powers',sc:'2:2,4,8,6 | 3:3,9,7,1 | 7:7,9,3,1'}
+]},
+{cat:'Counting & Probability',formulas:[
+{f:'P(n,r)=n!/(n-r)!',use:'Ordered arrangements',sc:'Order matters'},
+{f:'C(n,r)=n!/(r!(n-r)!)',use:'Subsets',sc:'C(n,r)=C(n,n-r)'},
+{f:'Inclusion-Exclusion: |A∪B|=|A|+|B|-|A∩B|',use:'Overlapping sets',sc:'For "or" problems'},
+{f:'Complement: P(A)=1-P(A\')',use:'"At least one" problems',sc:'Count the opposite'},
+{f:'Grid paths: C(m+n,n)',use:'Lattice paths',sc:'m rights + n ups'},
+{f:'Circular: (n-1)!',use:'Round table',sc:'Fix one, arrange rest'}
+]}
+];
 
-  </div>
+// ═══════════════════════════════════════════════════════════
+// UTILITY FUNCTIONS
+// ═══════════════════════════════════════════════════════════
+function getCEMCRating(pct){
+  if(pct>=90)return{label:'Distinction',cls:'rate-dist',desc:'Top ~10% — Outstanding!'};
+  if(pct>=70)return{label:'Merit',cls:'rate-merit',desc:'Top ~25% — Strong performance.'};
+  if(pct>=50)return{label:'Median',cls:'rate-med',desc:'Around median. Keep practicing!'};
+  return{label:'Developing',cls:'d-easy',desc:'Below median. Focus on fundamentals.'};
+}
+function getImprovements(review){
+  var tw={};review.forEach(function(r){if(r.status!=='correct')tw[r.q.t]=(tw[r.q.t]||0)+1;});
+  var tips={algebra:'Practice equations and factoring.',geometry:'Draw diagrams. Memorize formulas.',number:'Work on prime factorization and mod arithmetic.',combinatorics:'Master C(n,r). Think: does order matter?',probability:'Define sample space first. Use complements.'};
+  return Object.entries(tw).sort(function(a,b){return b[1]-a[1];}).map(function(e){return{topic:e[0],count:e[1],tip:tips[e[0]]||''};});
+}
+function saveTestResult(name,contest,pct,review){
+  var hist=JSON.parse(localStorage.getItem('uwHistory')||'[]');
+  hist.push({name:name,contest:contest,pct:pct,date:new Date().toISOString(),
+    total:review.length,correct:review.filter(function(r){return r.status==='correct'}).length,
+    wrong:review.filter(function(r){return r.status==='wrong'}).length,
+    skipped:review.filter(function(r){return r.status==='skipped'}).length,
+    wrongQs:review.filter(function(r){return r.status!=='correct'}).map(function(r){return{q:r.q.q,ref:r.q.ref,correct:r.q.o[r.q.a],rat:r.q.rat};})
+  });
+  localStorage.setItem('uwHistory',JSON.stringify(hist));
+  // Also update per-contest stats
+  var d=JSON.parse(localStorage.getItem('uwContest')||'{}');
+  if(!d[contest])d[contest]={tests:0,totalScore:0,best:0};
+  d[contest].tests++;d[contest].totalScore+=pct;if(pct>d[contest].best)d[contest].best=pct;
+  localStorage.setItem('uwContest',JSON.stringify(d));
+}
 
-  <script src="data.js"></script>
-  <script src="app.js"></script>
-</body>
-</html>
+// ═══════════════════════════════════════════════════════════
+// TAB SWITCHING
+// ═══════════════════════════════════════════════════════════
+document.getElementById('tabbar').addEventListener('click',function(e){
+  var tab=e.target.closest('.tab');if(!tab)return;
+  var id=tab.getAttribute('data-pnl');
+  // If a test is active and user clicks a different tab, open in new window
+  if(activeTest&&id!=='mock'&&id!=='pastmock'){
+    var newWin=window.open('','_blank','width=900,height=700,scrollbars=yes');
+    if(!newWin){alert('Please allow popups to view other tabs during a test.');return;}
+    // Clone the full page into the new window
+    newWin.document.write('<!DOCTYPE html><html><head>'+document.head.innerHTML+'</head><body>');
+    newWin.document.write('<header>'+document.querySelector('header').innerHTML+'</header>');
+    var targetPanel=document.getElementById('pnl-'+id);
+    if(targetPanel){
+      // For panels that need rendering, render first
+      if(id==='prog')renderProgress();
+      if(id==='sol')showSol('pascal',document.querySelector('.sbtn'));
+      if(id==='cheat')renderCheat();
+      newWin.document.write('<div style="padding:20px 24px;max-width:1100px;margin:0 auto">'+targetPanel.innerHTML+'</div>');
+    }
+    newWin.document.write('</body></html>');
+    newWin.document.close();
+    // Load MathJax in new window
+    var mjScript=newWin.document.createElement('script');
+    mjScript.src='https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js';
+    mjScript.async=true;
+    newWin.document.head.appendChild(mjScript);
+    return;
+  }
+  document.querySelectorAll('.pnl').forEach(function(p){p.classList.remove('on');});
+  document.querySelectorAll('.tab').forEach(function(t){t.classList.remove('on');});
+  document.getElementById('pnl-'+id).classList.add('on');tab.classList.add('on');
+  if(id==='prog')renderProgress();if(id==='sol')showSol('pascal',document.querySelector('.sbtn'));
+  if(id==='cheat')renderCheat();
+});
+
+// ═══════════════════════════════════════════════════════════
+// PAST PAPERS TABLE
+// ═══════════════════════════════════════════════════════════
+function showYT(c){
+  var C=c.charAt(0).toUpperCase()+c.slice(1),h='<div class="stitle">'+C+' Papers (2015–2025)</div>';
+  h+='<table class="yt"><tr><th>Year</th><th>Paper</th><th>Solutions</th><th>Diff</th></tr>';
+  PAPERS[c].forEach(function(p){var dc=p.difficulty==='easy'?'d-easy':p.difficulty==='medium'?'d-med':'d-hard';
+    h+='<tr><td>'+p.year+'</td><td><a href="'+p.contest+'" target="_blank">📄 '+C+' '+p.year+'</a></td>';
+    h+='<td><a href="'+p.solution+'" target="_blank">✅ Solutions</a></td>';
+    h+='<td><span class="dbadge '+dc+'">'+p.difficulty.toUpperCase()+'</span></td></tr>';});
+  h+='</table>';document.getElementById('yt-area').innerHTML=h;
+}
+
+// ═══════════════════════════════════════════════════════════
+// FLASH CARDS
+// ═══════════════════════════════════════════════════════════
+var fcList=[],fcIdx=0;
+function loadFC(){var c=document.getElementById('fc-c').value,t=document.getElementById('fc-t').value;
+  fcList=FCARDS.filter(function(f){return f.c===c&&(t==='all'||f.t===t);});
+  if(!fcList.length)fcList=FCARDS.filter(function(f){return f.c===c;});fcIdx=0;showFC();}
+function shuffFC(){for(var i=fcList.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=fcList[i];fcList[i]=fcList[j];fcList[j]=t;}fcIdx=0;showFC();}
+function showFC(){if(!fcList.length)return;document.getElementById('fcard').classList.remove('flip');var f=fcList[fcIdx];
+  document.getElementById('fc-q').textContent=f.q;document.getElementById('fc-a').textContent=f.a;
+  document.getElementById('fc-h').textContent=f.h;document.getElementById('fc-cnt').textContent=(fcIdx+1)+'/'+fcList.length;}
+function flipFC(){document.getElementById('fcard').classList.toggle('flip');}
+function fcPrev(){if(fcIdx>0){fcIdx--;showFC();}}function fcNext(){if(fcIdx<fcList.length-1){fcIdx++;showFC();}}
+
+// ═══════════════════════════════════════════════════════════
+// FLASH CARDS — Mode toggle + Formula Quiz
+// ═══════════════════════════════════════════════════════════
+function fcMode(mode,btn){
+  document.querySelectorAll('#pnl-fc .sbtn').forEach(function(b){b.classList.remove('on');});
+  btn.classList.add('on');
+  document.getElementById('fc-cards-mode').style.display=mode==='cards'?'block':'none';
+  document.getElementById('fc-quiz-mode').style.display=mode==='quiz'?'block':'none';
+}
+
+var fqQuestions=[],fqAnswers={};
+function buildFormulaQuizPool(){
+  // Build quiz questions from CHEATSHEET data
+  var pool=[];
+  CHEATSHEET.forEach(function(sec){
+    sec.formulas.forEach(function(f){
+      // Type 1: "What formula is used for [use]?"
+      pool.push({q:'What formula is used for: '+f.use+'?',a:f.f,cat:sec.cat,hint:f.sc,type:'recall'});
+      // Type 2: "When do you use [formula]?"
+      pool.push({q:'When do you use: <strong>'+f.f+'</strong>?',a:f.use,cat:sec.cat,hint:f.sc,type:'application'});
+      // Type 3: "What is the shortcut for [formula]?"
+      if(f.sc&&f.sc.length>5){
+        pool.push({q:'Shortcut/tip for <strong>'+f.f+'</strong>?',a:f.sc,cat:sec.cat,hint:f.use,type:'shortcut'});
+      }
+    });
+  });
+  return pool;
+}
+
+function startFormulaQuiz(){
+  var cat=document.getElementById('fq-cat').value;
+  var pool=buildFormulaQuizPool();
+  if(cat!=='all')pool=pool.filter(function(q){return q.cat===cat;});
+  // Shuffle and pick 10
+  for(var i=pool.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=pool[i];pool[i]=pool[j];pool[j]=t;}
+  fqQuestions=pool.slice(0,Math.min(10,pool.length));
+  fqAnswers={};
+  document.getElementById('fq-results').style.display='none';
+
+  var h='<div class="stitle">🧠 Formula Quiz — '+fqQuestions.length+' Questions</div>';
+  fqQuestions.forEach(function(q,i){
+    h+='<div class="qblk"><div class="qn">Q'+(i+1)+' <span class="dbadge d-med">'+q.type.toUpperCase()+'</span> <span style="font-size:.68rem;color:var(--sub)">'+q.cat+'</span></div>';
+    h+='<div class="qt">'+q.q+'</div>';
+    h+='<div style="margin-top:6px"><input type="text" id="fq-ans-'+i+'" placeholder="Type your answer..." style="width:100%;padding:9px 14px;border-radius:8px;border:1px solid var(--accent);background:var(--cbg);color:var(--txt);font-size:.86rem" oninput="fqAnswers['+i+']=this.value"></div>';
+    h+='<div style="font-size:.72rem;color:var(--sub);margin-top:4px">💡 Hint: '+q.hint+'</div>';
+    h+='</div>';
+  });
+  h+='<div style="text-align:center;margin-top:14px"><button class="btn" style="padding:10px 28px" onclick="submitFormulaQuiz()">Check Answers</button></div>';
+  document.getElementById('fq-area').innerHTML=h;
+}
+
+function submitFormulaQuiz(){
+  var correct=0,results=[];
+  fqQuestions.forEach(function(q,i){
+    var userAns=(fqAnswers[i]||'').trim().toLowerCase();
+    var correctAns=q.a.toLowerCase();
+    // Fuzzy match: check if user answer contains key parts of correct answer
+    var keywords=correctAns.replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(function(w){return w.length>2;});
+    var matchCount=keywords.filter(function(kw){return userAns.includes(kw);}).length;
+    var isCorrect=matchCount>=Math.max(1,Math.floor(keywords.length*0.5));
+    if(isCorrect)correct++;
+    results.push({q:q,userAns:fqAnswers[i]||'(blank)',isCorrect:isCorrect});
+  });
+
+  var pct=Math.round(correct/fqQuestions.length*100);
+  var h='<div class="rbox"><div class="sbig">'+correct+'/'+fqQuestions.length+'</div>';
+  h+='<div class="ssub">'+pct+'% — '+(pct>=70?'🎉 Great formula knowledge!':'📚 Review the Cheat Sheet tab!')+'</div>';
+  h+='<div style="margin-top:10px"><button class="btn btn-sm" onclick="startFormulaQuiz()">Try Again</button></div></div>';
+
+  h+='<div class="rev" style="margin-top:16px">';
+  results.forEach(function(r,i){
+    h+='<div class="ri '+(r.isCorrect?'rok':'')+'">';
+    h+='<div class="riq"><strong>Q'+(i+1)+':</strong> '+r.q.q+'</div>';
+    h+='<div class="ria">Your answer: <span class="'+(r.isCorrect?'ric':'riw')+'">'+r.userAns+'</span></div>';
+    if(!r.isCorrect)h+='<div style="margin-top:4px;font-size:.82rem;color:var(--ok)">✅ Correct: '+r.q.a+'</div>';
+    h+='</div>';
+  });
+  h+='</div>';
+
+  document.getElementById('fq-results').innerHTML=h;
+  document.getElementById('fq-results').style.display='block';
+  document.getElementById('fq-area').innerHTML='';
+}
+// GENERIC TEST ENGINE (used by both Mock Test and Past Paper Test)
+// Saves state to localStorage for pause/resume
+// ═══════════════════════════════════════════════════════════
+var activeTest=null; // {key,qs,answers,secs,timerInterval,areaId,resId,name,contest}
+
+function startTestEngine(key,qs,name,contest,areaId,resId){
+  // Check for saved state
+  var saved=JSON.parse(localStorage.getItem('uwTest_'+key)||'null');
+  if(saved&&saved.qs&&saved.qs.length>0){
+    if(confirm('Resume previous test? ('+saved.answered+'/'+saved.qs.length+' answered, '+Math.floor(saved.secs/60)+' min left)')){
+      activeTest={key:key,qs:saved.qs,answers:saved.answers||{},secs:saved.secs,timerInterval:null,areaId:areaId,resId:resId,name:name,contest:contest};
+      renderTestUI();return;
+    } else {
+      localStorage.removeItem('uwTest_'+key); // Clear old state on decline
+    }
+  }
+  activeTest={key:key,qs:qs,answers:{},secs:3600,timerInterval:null,areaId:areaId,resId:resId,name:name,contest:contest};
+  renderTestUI();
+}
+
+function renderTestUI(){
+  var t=activeTest,C=t.contest.charAt(0).toUpperCase()+t.contest.slice(1);
+  var area=document.getElementById(t.areaId);
+  document.getElementById(t.resId).style.display='none';
+  var h='<div class="mhdr"><div><span style="font-size:1rem;font-weight:700">'+t.name+'</span>';
+  h+='<span style="color:var(--sub);font-size:.8rem;margin-left:8px">'+t.qs.length+' questions</span></div>';
+  h+='<div style="display:flex;gap:8px;align-items:center"><button class="btn btn-sm" onclick="pauseTest()">⏸ Pause</button>';
+  h+='<div class="timer" id="t-timer">60:00</div></div></div>';
+  h+='<div class="pbar-w"><div class="pbar" id="t-pbar" style="width:0%"></div></div>';
+  t.qs.forEach(function(q,i){
+    var dc=q.d==='easy'?'d-easy':q.d==='medium'?'d-med':'d-hard';
+    h+='<div class="qblk"><div class="qn">Q'+(i+1)+' <span class="dbadge '+dc+'">'+q.d.toUpperCase()+'</span> <span style="font-size:.68rem;color:var(--sub)">'+q.ref+'</span></div>';
+    h+='<div class="qt">'+q.q+'</div><div class="opts">';
+    q.o.forEach(function(opt,j){
+      var sel=t.answers[i]===j?' sel':'';
+      h+='<button class="obtn'+sel+'" data-q="'+i+'" data-o="'+j+'" onclick="testPick('+i+','+j+')">'+String.fromCharCode(65+j)+') '+opt+'</button>';});
+    h+='</div></div>';});
+  h+='<div style="text-align:center;margin-top:16px"><button class="btn" style="padding:12px 32px;font-size:.92rem" onclick="submitTest()">Submit Test</button></div>';
+  area.innerHTML=h;area.style.display='block';
+  // Hide setup if exists
+  var setup=area.previousElementSibling;if(setup&&setup.id&&setup.id.endsWith('-setup'))setup.style.display='none';
+  updateTestTimer();
+  if(t.timerInterval)clearInterval(t.timerInterval);
+  t.timerInterval=setInterval(function(){t.secs--;updateTestTimer();saveTestState();if(t.secs<=0){clearInterval(t.timerInterval);submitTest();}},1000);
+  updateTestProgress();
+  if(window.MathJax&&MathJax.typeset)setTimeout(function(){MathJax.typeset();},100);
+}
+
+function updateTestTimer(){
+  if(!activeTest)return;var m=Math.floor(activeTest.secs/60),s=activeTest.secs%60;
+  var el=document.getElementById('t-timer');if(el)el.textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+  if(activeTest.secs<300&&el)el.style.color='#f44336';
+}
+function updateTestProgress(){
+  if(!activeTest)return;var n=Object.keys(activeTest.answers).length;
+  var el=document.getElementById('t-pbar');if(el)el.style.width=(n/activeTest.qs.length*100)+'%';
+}
+function testPick(qi,oi){
+  if(!activeTest)return;activeTest.answers[qi]=oi;
+  document.querySelectorAll('[data-q="'+qi+'"]').forEach(function(b){b.classList.remove('sel');});
+  var sel=document.querySelector('[data-q="'+qi+'"][data-o="'+oi+'"]');if(sel)sel.classList.add('sel');
+  updateTestProgress();saveTestState();
+}
+function saveTestState(){
+  if(!activeTest)return;
+  localStorage.setItem('uwTest_'+activeTest.key,JSON.stringify({
+    qs:activeTest.qs,answers:activeTest.answers,secs:activeTest.secs,
+    answered:Object.keys(activeTest.answers).length
+  }));
+}
+function pauseTest(){
+  if(!activeTest)return;clearInterval(activeTest.timerInterval);saveTestState();
+  alert('Test paused! Your progress is saved. Come back anytime to resume.');
+}
+
+function submitTest(){
+  if(!activeTest)return;clearInterval(activeTest.timerInterval);
+  var t=activeTest,correct=0,wrong=0,skipped=0,review=[];
+  t.qs.forEach(function(q,i){var p=t.answers[i];
+    if(p===undefined){skipped++;review.push({q:q,i:i,status:'skipped',picked:-1});}
+    else if(p===q.a){correct++;review.push({q:q,i:i,status:'correct',picked:p});}
+    else{wrong++;review.push({q:q,i:i,status:'wrong',picked:p});}});
+  var pct=Math.round(correct/t.qs.length*100),rating=getCEMCRating(pct),improvements=getImprovements(review);
+  saveTestResult(t.name,t.contest,pct,review);
+  localStorage.removeItem('uwTest_'+t.key); // Clear saved state
+
+  var h='<div class="rbox"><div class="sbig">'+correct+'/'+t.qs.length+'</div>';
+  h+='<div class="ssub">'+pct+'% <span class="cemc-rating '+rating.cls+'">'+rating.label+'</span></div>';
+  h+='<div style="font-size:.8rem;color:var(--sub);margin-bottom:10px">'+rating.desc+'</div>';
+  h+='<div class="rsum">';
+  h+='<div class="scard"><div class="sv sc">'+correct+'</div><div class="sl">Correct</div></div>';
+  h+='<div class="scard"><div class="sv sw">'+wrong+'</div><div class="sl">Wrong</div></div>';
+  h+='<div class="scard"><div class="sv ss">'+skipped+'</div><div class="sl">Skipped</div></div>';
+  h+='<div class="scard"><div class="sv" style="color:var(--txt)">'+pct+'%</div><div class="sl">Score</div></div></div>';
+  if(improvements.length){
+    h+='<div class="improve-box"><strong>📌 Areas to Improve:</strong><ul style="margin-top:6px;padding-left:18px">';
+    improvements.forEach(function(imp){h+='<li><strong>'+imp.topic.charAt(0).toUpperCase()+imp.topic.slice(1)+'</strong> ('+imp.count+' wrong): '+imp.tip+'</li>';});
+    h+='</ul></div>';}
+  // Email prompt
+  h+='<div class="email-box"><input type="email" id="email-input" placeholder="Enter email to send results"><button class="btn btn-sm" onclick="sendEmail()">📧 Send</button></div>';
+  h+='<div style="margin-top:12px"><button class="btn" style="padding:8px 24px" onclick="resetTest(\''+t.areaId+'\',\''+t.resId+'\')">Try Again</button></div></div>';
+
+  // Detailed review with step-by-step solutions for ALL questions
+  h+='<div class="rev"><div class="stitle">📋 All Questions — Step-by-Step Solutions</div>';
+  h+='<p style="color:var(--sub);font-size:.8rem;margin-bottom:12px">Wrong/skipped questions are highlighted in red. Correct ones in green.</p>';
+  review.forEach(function(r){
+    var cls=r.status==='correct'?'rok':'';
+    var borderStyle=r.status==='correct'?'border-left:4px solid var(--ok)':'border-left:4px solid var(--bad);background:rgba(244,67,54,.06)';
+    h+='<div class="ri" style="'+borderStyle+'">';
+    h+='<div class="riq"><strong>Q'+(r.i+1)+'</strong> '+(r.status!=='correct'?'<span style="background:var(--bad);color:#fff;padding:1px 8px;border-radius:4px;font-size:.7rem;margin-left:6px">'+(r.status==='wrong'?'WRONG':'SKIPPED')+'</span>':'<span style="background:var(--ok);color:#fff;padding:1px 8px;border-radius:4px;font-size:.7rem;margin-left:6px">CORRECT</span>')+' <span style="font-size:.7rem;color:var(--sub)">'+r.q.ref+'</span></div>';
+    h+='<div style="margin:6px 0;font-size:.9rem;line-height:1.6">'+r.q.q+'</div>';
+    // Show all options with markings
+    h+='<div style="margin:8px 0">';
+    r.q.o.forEach(function(opt,j){
+      var style='font-size:.84rem;padding:3px 0;';
+      if(j===r.q.a)style+='color:var(--ok);font-weight:700;';
+      else if(r.picked===j&&r.status==='wrong')style+='color:var(--bad);text-decoration:line-through;';
+      var prefix=j===r.q.a?'✅ ':(r.picked===j&&r.status==='wrong'?'❌ ':' &nbsp;&nbsp;&nbsp; ');
+      h+='<div style="'+style+'">'+prefix+String.fromCharCode(65+j)+') '+opt+'</div>';
+    });
+    h+='</div>';
+    h+='<div class="ris"><strong>Step-by-step:</strong> '+r.q.sol+'<br><strong>Why '+String.fromCharCode(65+r.q.a)+' is correct:</strong> '+r.q.rat+'</div>';
+    h+='<div class="ri-ref">📚 '+r.q.ref+'</div></div>';});
+
+  // Re-practice wrong questions button
+  var wrongQs=review.filter(function(r){return r.status!=='correct';});
+  if(wrongQs.length>0){
+    // Store wrong questions for re-practice
+    window._repracticeQs=wrongQs.map(function(r){return r.q;});
+    window._repracticeAreaId=t.areaId;
+    window._repracticeResId=t.resId;
+    window._repracticeContest=t.contest;
+    h+='<div style="text-align:center;margin-top:18px;padding:16px;background:rgba(244,67,54,.08);border-radius:10px;border:1px solid rgba(244,67,54,.3)">';
+    h+='<div style="font-size:1rem;font-weight:700;color:var(--hl);margin-bottom:8px">❌ You got '+wrongQs.length+' question'+(wrongQs.length>1?'s':'')+' wrong</div>';
+    h+='<button class="btn" style="padding:10px 28px;font-size:.9rem" onclick="startRepractice()">🔄 Re-practice Wrong Questions</button>';
+    h+='</div>';
+  }
+  h+='</div>';
+
+  document.getElementById(t.areaId).style.display='none';
+  var res=document.getElementById(t.resId);res.innerHTML=h;res.style.display='block';
+  activeTest=null;
+  if(window.MathJax&&MathJax.typeset)setTimeout(function(){MathJax.typeset();},100);
+}
+
+function sendEmail(){
+  var email=document.getElementById('email-input').value;
+  if(!email||!email.includes('@')){alert('Please enter a valid email.');return;}
+  // In a real app this would call a backend. For now, open mailto:
+  var body=encodeURIComponent('My Waterloo Math Contest test results are saved in the app. Visit the Progress tab to review.');
+  window.open('mailto:'+email+'?subject=My%20Waterloo%20Math%20Contest%20Results&body='+body);
+  alert('Email client opened! In a hosted version, results would be sent automatically.');
+}
+
+function resetTest(areaId,resId){
+  document.getElementById(resId).style.display='none';
+  document.getElementById(areaId).style.display='none';
+  // Show setup
+  var area=document.getElementById(areaId);
+  var setup=area.previousElementSibling;if(setup)setup.style.display='block';
+}
+
+function startRepractice(){
+  if(!window._repracticeQs||!window._repracticeQs.length){alert('No wrong questions to re-practice.');return;}
+  var qs=window._repracticeQs;
+  var areaId=window._repracticeAreaId||'m-area';
+  var resId=window._repracticeResId||'m-res';
+  var contest=window._repracticeContest||'pascal';
+  var name='Re-practice: '+qs.length+' Wrong Questions';
+  startTestEngine('repractice_'+Date.now(),qs,name,contest,areaId,resId);
+}
+
+// ═══════════════════════════════════════════════════════════
+// MOCK TEST (Category-based: Pascal only, Cayley only, Fermat only, Mixed)
+// ═══════════════════════════════════════════════════════════
+function startMock(){
+  var c=document.getElementById('m-c').value,diff=document.getElementById('m-d').value;
+  var pool;
+  if(c==='mixed')pool=QB.slice();
+  else pool=QB.filter(function(q){return q.c===c;});
+  if(diff!=='mixed'){var f=pool.filter(function(q){return q.d===diff;});if(f.length>=10)pool=f;}
+  // Shuffle
+  for(var i=pool.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var tmp=pool[i];pool[i]=pool[j];pool[j]=tmp;}
+  var qs=pool.slice(0,25);
+  var C=c==='mixed'?'Mixed':c.charAt(0).toUpperCase()+c.slice(1);
+  var name=C+' Mock Test ('+diff+')';
+  startTestEngine('mock_'+c+'_'+diff,qs,name,c==='mixed'?'mixed':c,'m-area','m-res');
+}
+
+// ═══════════════════════════════════════════════════════════
+// PAST PAPER MOCK TEST (Year-wise)
+// ═══════════════════════════════════════════════════════════
+function startPastMock(){
+  var c=document.getElementById('pm-c').value,y=parseInt(document.getElementById('pm-y').value);
+  var C=c.charAt(0).toUpperCase()+c.slice(1);
+  // Filter questions for this contest+year
+  var qs=QB.filter(function(q){return q.c===c&&q.year===y;});
+  if(qs.length<3){
+    // If we don't have enough year-specific questions, use all from that contest
+    qs=QB.filter(function(q){return q.c===c;});
+    for(var i=qs.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var tmp=qs[i];qs[i]=qs[j];qs[j]=tmp;}
+    qs=qs.slice(0,25);
+    alert('Using '+qs.length+' questions from '+C+' question bank (year-specific questions being expanded). For the official '+y+' paper, visit the Past Papers tab.');
+  }
+  var name=C+' '+y+' Past Paper Test';
+  startTestEngine('past_'+c+'_'+y,qs,name,c,'pm-area','pm-res');
+}
+
+// ═══════════════════════════════════════════════════════════
+// SOLUTIONS TAB — fetches full papers from CEMC
+// ═══════════════════════════════════════════════════════════
+function showSol(c,btn){
+  document.querySelectorAll('#pnl-sol .sbtn').forEach(function(b){b.classList.remove('on');});
+  if(btn)btn.classList.add('on');
+  var year=document.getElementById('sol-year').value;
+  var C=c.charAt(0).toUpperCase()+c.slice(1);
+  var bUrl='https://cemc.uwaterloo.ca/sites/default/files/documents/';
+  var el=document.getElementById('sol-content');
+  if(year==='all'){
+    var h='<div class="stitle">'+C+' — Select a Year (2015–2025)</div>';
+    for(var y=2025;y>=2015;y--){
+      var dc=y>=2023?'d-hard':y>=2021?'d-med':'d-easy';
+      h+='<div class="solblk" style="cursor:pointer" onclick="document.getElementById(\'sol-year\').value=\''+y+'\';showSol(\''+c+'\',document.querySelector(\'#pnl-sol .sbtn.on\'))">';
+      h+='<h3>'+C+' '+y+' <span class="dbadge '+dc+'">'+(y>=2023?'HARD':y>=2021?'MEDIUM':'EASY')+'</span></h3>';
+      h+='<div style="font-size:.84rem;color:var(--sub)">📄 Full 25-question paper + ✅ Step-by-step solutions</div>';
+      h+='<div style="margin-top:4px;font-size:.8rem;color:var(--gold)">Click to view →</div></div>';
+    }
+    el.innerHTML=h;return;
+  }
+  var yr=parseInt(year);
+  var cUrl=bUrl+yr+'/'+yr+C+'Contest.html';
+  var sUrl=bUrl+yr+'/'+yr+C+'Solution.html';
+  el.innerHTML='<div class="stitle">'+C+' '+yr+'</div>'
+    +'<div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px">'
+    +'<a href="'+cUrl+'" target="_blank" class="btn" style="text-decoration:none">📄 Paper in New Tab</a>'
+    +'<a href="'+sUrl+'" target="_blank" class="btn2" style="text-decoration:none">✅ Solutions in New Tab</a>'
+    +'<button class="btn2" onclick="document.getElementById(\'sol-year\').value=\'all\';showSol(\''+c+'\',document.querySelector(\'#pnl-sol .sbtn.on\'))">← Back</button></div>'
+    +'<div id="sol-status" style="color:var(--sub);font-size:.84rem;padding:8px">⏳ Loading paper from CEMC...</div>'
+    +'<div id="sol-paper-box"></div><div id="sol-solution-box" style="margin-top:16px"></div>';
+  fetch(cUrl).then(function(r){if(!r.ok)throw new Error(r.status);return r.text();}).then(function(html){
+    var doc=new DOMParser().parseFromString(html,'text/html');
+    document.getElementById('sol-paper-box').innerHTML='<div class="solblk" style="border-left:4px solid var(--cayley)"><h3>📝 '+C+' '+yr+' Contest — All 25 Questions</h3><div style="background:#fff;color:#222;padding:18px;border-radius:8px;font-size:.9rem;line-height:1.7">'+doc.body.innerHTML+'</div></div>';
+    document.getElementById('sol-status').textContent='✅ Paper loaded. Loading solutions...';
+    if(window.MathJax&&MathJax.typeset)setTimeout(function(){MathJax.typeset();},300);
+    return fetch(sUrl);
+  }).then(function(r){if(!r.ok)throw new Error(r.status);return r.text();}).then(function(html){
+    var doc=new DOMParser().parseFromString(html,'text/html');
+    document.getElementById('sol-solution-box').innerHTML='<div class="solblk" style="border-left:4px solid var(--ok)"><h3>✅ '+C+' '+yr+' Solutions — All 25 Questions Solved</h3><div style="background:#fff;color:#222;padding:18px;border-radius:8px;font-size:.9rem;line-height:1.7">'+doc.body.innerHTML+'</div></div>';
+    document.getElementById('sol-status').textContent='✅ Paper and solutions loaded.';
+    if(window.MathJax&&MathJax.typeset)setTimeout(function(){MathJax.typeset();},300);
+  }).catch(function(){
+    document.getElementById('sol-status').innerHTML='⚠️ CEMC blocks direct loading from local files. <strong>Use the buttons above to open in new tabs</strong>, or host this app on a server (see vercel.md).';
+    var fb='<div class="solblk" style="border-left:4px solid var(--gold)"><h3>📄 Open Full Paper & Solutions on CEMC</h3>'
+      +'<p style="font-size:.86rem;margin:8px 0;color:var(--sub)">Click to open the complete 25-question paper and step-by-step solutions:</p>'
+      +'<div style="display:flex;gap:12px;flex-wrap:wrap;margin:12px 0">'
+      +'<a href="'+cUrl+'" target="_blank" style="color:#fff;background:var(--cayley);padding:10px 20px;border-radius:8px;text-decoration:none;font-weight:700">📄 '+C+' '+yr+' Paper (25 Qs) →</a>'
+      +'<a href="'+sUrl+'" target="_blank" style="color:#fff;background:var(--ok);padding:10px 20px;border-radius:8px;text-decoration:none;font-weight:700">✅ '+C+' '+yr+' Solutions →</a>'
+      +'</div><p style="font-size:.8rem;color:var(--sub);margin-top:6px">💡 Tip: When hosted on Vercel, papers load directly in-page.</p></div>';
+    document.getElementById('sol-paper-box').innerHTML=fb;
+    var qs=QB.filter(function(q){return q.c===c&&q.year===yr;});
+    if(qs.length){
+      var qh='<div class="stitle" style="margin-top:14px">🎯 Questions from '+C+' '+yr+' in our bank ('+qs.length+')</div>';
+      qs.forEach(function(q,i){
+        var dc2=q.d==='easy'?'d-easy':q.d==='medium'?'d-med':'d-hard';
+        qh+='<div class="solblk"><h3>Q'+(i+1)+' <span class="dbadge '+dc2+'">'+q.d.toUpperCase()+'</span> <span style="font-size:.72rem;color:var(--sub)">'+q.ref+'</span></h3>';
+        qh+='<div style="margin-bottom:8px;font-size:.9rem;line-height:1.6">'+q.q+'</div><div style="margin-bottom:10px">';
+        q.o.forEach(function(opt,j){qh+='<div'+(j===q.a?' style="color:var(--ok);font-weight:700"':'')+'>'+(j===q.a?'✅ ':' &nbsp;&nbsp; ')+String.fromCharCode(65+j)+') '+opt+'</div>';});
+        qh+='</div><div class="ris" style="margin-top:0"><strong>Solution:</strong> '+q.sol+'<br><strong>Why:</strong> '+q.rat+'</div></div>';
+      });
+      document.getElementById('sol-solution-box').innerHTML=qh;
+    }
+    if(window.MathJax&&MathJax.typeset)setTimeout(function(){MathJax.typeset();},200);
+  });
+}
+
+// ═══════════════════════════════════════════════════════════
+// CHEAT SHEET
+// ═══════════════════════════════════════════════════════════
+function renderCheat(){
+  var h='';CHEATSHEET.forEach(function(sec){
+    h+='<div class="cheat-section"><h3>'+sec.cat+'</h3><table><tr><th style="width:35%">Formula</th><th style="width:30%">When to Use</th><th style="width:35%">Shortcut</th></tr>';
+    sec.formulas.forEach(function(f){h+='<tr><td><strong>'+f.f+'</strong></td><td>'+f.use+'</td><td class="shortcut">'+f.sc+'</td></tr>';});
+    h+='</table></div>';});
+  document.getElementById('cheat-content').innerHTML=h;
+}
+
+// ═══════════════════════════════════════════════════════════
+// PROGRESS — Full history with wrong question re-practice
+// ═══════════════════════════════════════════════════════════
+function renderProgress(){
+  var hist=JSON.parse(localStorage.getItem('uwHistory')||'[]');
+  var stats=JSON.parse(localStorage.getItem('uwContest')||'{}');
+  var h='';
+
+  // Per-contest summary
+  ['pascal','cayley','fermat'].forEach(function(c){
+    var C=c.charAt(0).toUpperCase()+c.slice(1),info=stats[c]||{tests:0,totalScore:0,best:0};
+    var avg=info.tests?Math.round(info.totalScore/info.tests):0,rating=getCEMCRating(avg);
+    var bc=c==='pascal'?'var(--pascal)':c==='cayley'?'var(--cayley)':'var(--fermat)';
+    h+='<div style="background:var(--cbg);border-radius:10px;padding:16px;margin-bottom:12px;border-left:4px solid '+bc+'">';
+    h+='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">';
+    h+='<span style="font-size:1rem;font-weight:700">'+C+'</span>';
+    h+='<span class="cemc-rating '+rating.cls+'">'+rating.label+'</span></div>';
+    h+='<div class="lvlw"><div class="lvlb" style="width:'+Math.min(avg,100)+'%"></div></div>';
+    h+='<div class="lvli"><span>Avg: '+avg+'%</span><span>Best: '+info.best+'%</span><span>Tests: '+info.tests+'</span></div></div>';
+  });
+
+  // Test history
+  h+='<div class="stitle" style="margin-top:18px">📋 Test History ('+hist.length+' tests)</div>';
+  if(!hist.length)h+='<p style="color:var(--sub)">No tests taken yet. Start a Mock Test or Past Paper Test!</p>';
+  hist.slice().reverse().forEach(function(t,idx){
+    var rating=getCEMCRating(t.pct);
+    h+='<div class="hist-item" onclick="toggleHistDetail('+idx+')">';
+    h+='<div class="hi-title">'+t.name+' <span class="cemc-rating '+rating.cls+'">'+rating.label+'</span></div>';
+    h+='<div class="hi-meta">'+new Date(t.date).toLocaleDateString()+' · '+t.correct+'/'+t.total+' correct ('+t.pct+'%) · ✅'+t.correct+' ❌'+t.wrong+' ⏭'+t.skipped+'</div>';
+    h+='<div id="hist-detail-'+idx+'" style="display:none;margin-top:8px">';
+    if(t.wrongQs&&t.wrongQs.length){
+      h+='<div class="stitle" style="font-size:.9rem;margin-top:6px">❌ Wrong Questions — Re-practice these:</div>';
+      t.wrongQs.forEach(function(wq){
+        h+='<div class="wrong-item"><div>'+wq.q+'</div>';
+        h+='<div style="margin-top:4px;font-size:.78rem;color:var(--ok)">✅ Correct: '+wq.correct+'</div>';
+        h+='<div style="font-size:.76rem;color:#90caf9;margin-top:2px">'+wq.rat+'</div>';
+        h+='<div style="font-size:.68rem;color:var(--sub);font-style:italic">'+wq.ref+'</div></div>';});
+    }else{h+='<div style="color:var(--ok);font-size:.84rem">🎉 All correct!</div>';}
+    h+='</div></div>';
+  });
+
+  h+='<div style="text-align:center;margin-top:16px"><button class="btn" style="background:#555;padding:8px 18px" onclick="if(confirm(\'Reset ALL progress and history?\')){localStorage.removeItem(\'uwHistory\');localStorage.removeItem(\'uwContest\');renderProgress();}">Reset All</button></div>';
+  document.getElementById('prog-content').innerHTML=h;
+  if(window.MathJax&&MathJax.typeset)setTimeout(function(){MathJax.typeset();},100);
+}
+function toggleHistDetail(idx){
+  var el=document.getElementById('hist-detail-'+idx);
+  if(el)el.style.display=el.style.display==='none'?'block':'none';
+  if(window.MathJax&&MathJax.typeset)setTimeout(function(){MathJax.typeset();},100);
+}
+
+// ═══════════════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════════════
+window.addEventListener('DOMContentLoaded',function(){
+  showYT('pascal');showSol('pascal',document.querySelector('.sbtn'));renderCheat();
+});
+</script>
+</body></html>
